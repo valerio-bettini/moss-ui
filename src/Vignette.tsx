@@ -1,12 +1,12 @@
 import type { ReactElement } from 'react'
 import { cx } from './cx.ts'
 
-/** The drawings of the empty states: a name for each, the same hand (a thin ink line, round ends), 120 x 96. */
-export type VignetteName = 'inbox' | 'focus' | 'streams' | 'people' | 'review'
+/** The drawings of the empty states: a name for each object, the same hand (a thin ink line, round ends), 120 x 96. */
+export type VignetteName = 'tray' | 'notebook' | 'compass' | 'chairs' | 'calendar'
 
 /** The strokes of each drawing; the paint (line, one pale fill, a ground shadow) is `.vignette` in the stylesheet. */
 const DRAWINGS: Record<VignetteName, ReactElement> = {
-  inbox: (
+  tray: (
     <>
       <ellipse className="vignette-shadow" cx="60" cy="84" rx="44" ry="5" />
       <path className="vignette-tint" d="M26 50 L94 50 L104 66 L16 66 Z" />
@@ -16,7 +16,7 @@ const DRAWINGS: Record<VignetteName, ReactElement> = {
       <path d="M34 61 L84 52.5 M34 61 L32 64.6 L37.5 63.6 M84 52.5 L88 51.8 L89 54.6 L85 55.3" />
     </>
   ),
-  focus: (
+  notebook: (
     <>
       <ellipse className="vignette-shadow" cx="58" cy="84" rx="46" ry="5" />
       <path d="M60 40 Q40 33 16 38 L16 74 Q40 69 60 77 Z" />
@@ -26,7 +26,7 @@ const DRAWINGS: Record<VignetteName, ReactElement> = {
       <path d="M82 62 L98 28 L103 30.5 L87 64.5 Z M82 62 L85 69 L87 64.5 M98 28 L101 22 L106 24.5 L103 30.5" />
     </>
   ),
-  streams: (
+  compass: (
     <>
       <ellipse className="vignette-shadow" cx="60" cy="84" rx="34" ry="5" />
       <circle cx="60" cy="49" r="30" />
@@ -37,7 +37,7 @@ const DRAWINGS: Record<VignetteName, ReactElement> = {
       <path d="M60 31 L66.5 49 L60 67 L53.5 49 Z" />
     </>
   ),
-  people: (
+  chairs: (
     <>
       <ellipse className="vignette-shadow" cx="60" cy="84" rx="50" ry="5" />
       <g id="vignette-chair">
@@ -51,7 +51,7 @@ const DRAWINGS: Record<VignetteName, ReactElement> = {
       <use href="#vignette-chair" x="58" />
     </>
   ),
-  review: (
+  calendar: (
     <>
       <ellipse className="vignette-shadow" cx="56" cy="84" rx="46" ry="5" />
       <path className="vignette-tint" d="M22 18 L78 18 L78 25 L22 25 Z" />
@@ -64,10 +64,10 @@ const DRAWINGS: Record<VignetteName, ReactElement> = {
 }
 
 /**
- * A small ink drawing for an empty state (2026-12-01): an object of the desk that fits what is
- * missing (an empty tray for the Inbox, an open notebook for the Focus, a compass for the Streams).
- * One stroke colour, one pale fill and a soft shadow on the ground; no faces and no words in it. It
- * is decoration: the sentence beside it says what is empty.
+ * A small ink drawing for an empty state: a desk object (an empty tray, an open notebook, a
+ * compass, two chairs, a calendar with a ruler). One stroke colour, one pale fill and a soft shadow
+ * on the ground; no faces and no words in it. It is decoration: the sentence beside it says what is
+ * empty.
  */
 export function Vignette({
   name,

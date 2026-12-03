@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { Vignette, type VignetteName } from './Vignette.tsx'
 
-const NAMES: VignetteName[] = ['inbox', 'focus', 'streams', 'people', 'review']
+const NAMES: VignetteName[] = ['tray', 'notebook', 'compass', 'chairs', 'calendar']
 
 describe('Vignette', () => {
   it('draws each name as its own ink drawing, with no words in it', () => {
@@ -16,7 +16,7 @@ describe('Vignette', () => {
   })
 
   it('has a ground shadow and one pale fill, and is the small size on request', () => {
-    const markup = renderToStaticMarkup(<Vignette name="inbox" size="sm" />)
+    const markup = renderToStaticMarkup(<Vignette name="tray" size="sm" />)
     expect(markup).toContain('vignette-shadow')
     expect(markup).toContain('vignette-tint')
     expect(markup).toContain('vignette-sm')

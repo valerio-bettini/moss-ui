@@ -96,7 +96,7 @@ function Materials() {
   )
 }
 
-const names: VignetteName[] = ['inbox', 'focus', 'streams', 'people', 'review']
+const names: VignetteName[] = ['tray', 'notebook', 'compass', 'chairs', 'calendar']
 
 function Vignettes() {
   return (
@@ -162,7 +162,7 @@ export const materials: Group = {
       title: 'Vignettes',
       covers: ['Vignette', 'VignetteName'],
       kind: 'specific',
-      use: "Small line drawings for empty states. The five names (inbox, focus, streams, people, review) come from the app they were drawn for.",
+      use: 'Small line drawings of desk objects for empty states: tray, notebook, compass, chairs, calendar.',
       when: 'an empty page needs something to look at above its words.',
       example: Vignettes,
     },

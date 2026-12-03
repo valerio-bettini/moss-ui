@@ -414,7 +414,7 @@ Paper things: a strip of tape, a tag hanging by a string, a page with a thread a
 
 *for one purpose* · `Vignette`, `VignetteName`
 
-Small line drawings for empty states. The five names (inbox, focus, streams, people, review) come from the app they were drawn for.
+Small line drawings of desk objects for empty states: tray, notebook, compass, chairs, calendar.
 
 **Use it when** an empty page needs something to look at above its words.
 
