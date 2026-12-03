@@ -1,0 +1,4 @@
+/* The two bundled fonts (variable, latin, with the italic). The theme names the system fonts first; these only serve where the system has neither. */
+@import "@fontsource-variable/fraunces/soft.css";
+@import "@fontsource-variable/fraunces/soft-italic.css";
+@import "@fontsource-variable/instrument-sans/wght.css";

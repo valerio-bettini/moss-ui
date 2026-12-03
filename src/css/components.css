@@ -1,0 +1,747 @@
+/* The classes of the components of the design system. */
+@layer components {
+  .field {
+    width: 100%;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    padding: 6px 10px;
+    color: var(--color-ink);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-recheck);
+    box-shadow: 0 0 0 1px var(--color-recheck);
+  }
+  /* A field that reads as plain text until hovered or focused (the outcome title on its card). */
+  .field-quiet {
+    background: transparent;
+    border-color: transparent;
+    padding-inline: 0;
+    font: 600 var(--text-goal-title) / 1.3 var(--font-serif);
+    font-variation-settings: "SOFT" 100;
+    text-overflow: ellipsis;
+  }
+  .field-quiet:hover,
+  .field-quiet:focus {
+    background: var(--color-surface);
+    border-color: var(--color-line);
+    padding-inline: 10px;
+  }
+  /*
+   * The toast: a paper strap hung under the header, riveted at both ends (the rivets are the
+   * pseudo-elements, the stitches `.toast-stitch`). It drops in with a small bounce and goes back
+   * up when it leaves; the failure kind is pink with a red edge.
+   */
+  .toast {
+    position: fixed;
+    top: calc(var(--spacing-header) - 6px);
+    left: 50%;
+    z-index: 20;
+    max-width: min(90vw, 36rem);
+    padding: 8px 40px;
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    background: linear-gradient(180deg, var(--color-raised), var(--color-sunken));
+    box-shadow: var(--shadow-float);
+    color: var(--color-ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    transform: translateX(-50%);
+    animation: toast-in 420ms var(--motion-ease) both;
+  }
+  .toast[data-tone="error"] {
+    border-color: var(--color-blocked);
+    background: var(--color-pill-blocked);
+    color: var(--color-pill-blocked-ink);
+  }
+  .toast[data-leaving="true"] {
+    animation: toast-out 220ms ease-in both;
+  }
+  .toast::before,
+  .toast::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 11px;
+    height: 11px;
+    margin-top: -5.5px;
+    border-radius: 9999px;
+    /* A domed rivet (the mockup's): lit at the upper left, falling to a dark edge, a soft shadow under it. */
+    background: radial-gradient(
+      circle at 35% 30%,
+      var(--color-rivet-light) 0,
+      var(--color-rivet) 55%,
+      var(--color-rivet-dark) 100%
+    );
+    box-shadow:
+      0 1px 1px color-mix(in srgb, var(--color-rivet-dark) 55%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--color-rivet-dark) 30%, transparent) inset;
+  }
+  .toast::before {
+    left: 9px;
+  }
+  .toast::after {
+    right: 9px;
+  }
+  .toast-stitch {
+    position: absolute;
+    inset: 3px 25px;
+    border: 1.5px dashed color-mix(in srgb, currentColor 40%, transparent);
+    border-radius: 4px;
+    pointer-events: none;
+  }
+  @keyframes toast-in {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -140%);
+    }
+    55% {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    75% {
+      transform: translate(-50%, -4px);
+    }
+    100% {
+      transform: translate(-50%, 0);
+    }
+  }
+  @keyframes toast-out {
+    to {
+      opacity: 0;
+      transform: translate(-50%, -140%);
+    }
+  }
+  /*
+   * A vignette (`Vignette`): a thin ink line (ink2, round ends), one pale fill (the sunken paper) and a
+   * soft shadow on the ground. 120 x 96, or `sm` at 96 x 77.
+   */
+  .vignette {
+    width: 120px;
+    height: 96px;
+    overflow: visible;
+    fill: none;
+    stroke: var(--color-ink2);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .vignette-sm {
+    width: 96px;
+    height: 77px;
+  }
+  .vignette-tint {
+    fill: var(--color-sunken);
+  }
+  .vignette-shadow {
+    fill: color-mix(in srgb, var(--color-ink) 8%, transparent);
+    stroke: none;
+  }
+  /*
+   * A hanging tag (`HangingTag`): paper with a solid edge, a shadow, and a rivet through its top left
+   * corner. It sways about the rivet: the motion fills the first fifth of each eight seconds and
+   * the tag is still for the rest; it is paused while the pointer or the keyboard is on it.
+   */
+  .hang-tag {
+    position: relative;
+    padding-left: 2rem;
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    background: linear-gradient(
+      180deg,
+      var(--color-raised),
+      color-mix(in srgb, var(--color-sunken) 55%, var(--color-raised))
+    );
+    box-shadow: 0 4px 8px -3px color-mix(in srgb, var(--color-ink) 28%, transparent);
+    transform-origin: 14px 14px;
+    animation: tag-sway 8s ease-in-out infinite;
+  }
+  .hang-tag:hover,
+  .hang-tag:focus-within {
+    animation-play-state: paused;
+  }
+  .hang-tag::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 9px;
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle at 36% 30%,
+      var(--color-rivet-light) 0,
+      var(--color-rivet) 55%,
+      var(--color-rivet-dark) 100%
+    );
+    box-shadow:
+      0 1px 1px color-mix(in srgb, var(--color-ink) 35%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 18%, transparent);
+  }
+  @keyframes tag-sway {
+    0%,
+    22%,
+    100% {
+      transform: rotate(0deg);
+    }
+    4% {
+      transform: rotate(-1.8deg);
+    }
+    9% {
+      transform: rotate(1.2deg);
+    }
+    14% {
+      transform: rotate(-0.7deg);
+    }
+    18% {
+      transform: rotate(0.3deg);
+    }
+  }
+  /*
+   * A monogram (`Monogram`): a coin with a milled rim (thin alternating wedges of two irons, the
+   * rivets' steps) and a paper face with a shade at the top. The letters are the `::after`, so they
+   * are drawn and never part of the page's text.
+   */
+  .monogram {
+    --monogram-size: 32px;
+    --monogram-ridge: 3deg;
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: var(--monogram-size);
+    height: var(--monogram-size);
+    border-radius: 9999px;
+    background: repeating-conic-gradient(
+      var(--color-rivet-light) 0 var(--monogram-ridge),
+      var(--color-rivet) var(--monogram-ridge) calc(var(--monogram-ridge) * 2)
+    );
+    box-shadow:
+      0 1px 1px color-mix(in srgb, var(--color-ink) 10%, transparent),
+      0 2px 5px color-mix(in srgb, var(--color-ink) 7%, transparent);
+    color: var(--color-ink);
+    font-family: var(--font-serif);
+    font-size: calc(var(--monogram-size) * 0.36);
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+  .monogram-lg {
+    --monogram-size: 56px;
+    --monogram-ridge: 2deg;
+  }
+  .monogram::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--monogram-size) * 0.1);
+    border-radius: 9999px;
+    background: var(--color-raised);
+    box-shadow: inset 0 1px 2px color-mix(in srgb, var(--color-ink) 35%, transparent);
+  }
+  .monogram::after {
+    content: attr(data-initials);
+    position: relative;
+  }
+  /*
+   * A notebook page (`NotebookPage`): a thin short-dashed thread down the left margin, ink2 at 70%,
+   * and three punched holes beside it (the paper shows through, with a shade at the top).
+   */
+  .notebook-thread {
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: 22px;
+    width: 1.5px;
+    background: repeating-linear-gradient(var(--color-ink2) 0 3px, transparent 3px 6px);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+  .notebook-holes {
+    pointer-events: none;
+  }
+  .notebook-holes i {
+    position: absolute;
+    left: 6px;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: var(--color-sunken);
+    box-shadow: inset 0 1px 2px color-mix(in srgb, var(--color-ink) 35%, transparent);
+  }
+  .notebook-holes i:nth-child(1) {
+    top: 22px;
+  }
+  .notebook-holes i:nth-child(2) {
+    top: 50%;
+  }
+  .notebook-holes i:nth-child(3) {
+    bottom: 22px;
+  }
+  /*
+   * Washi tape (`Tape`): a sand strip, a little see-through, on the top left corner of a row. Faint
+   * vertical fibres, notched ends and a small shadow, tilted -3 degrees. It never carries a status colour.
+   */
+  .tape {
+    position: absolute;
+    top: -7px;
+    left: -8px;
+    z-index: 3;
+    padding: 3px 12px;
+    background-color: color-mix(in srgb, var(--color-line) 55%, transparent);
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent 0 5px,
+      color-mix(in srgb, var(--color-raised) 25%, transparent) 5px 6px
+    );
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--color-ink) 15%, transparent);
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      98% 25%,
+      100% 50%,
+      98% 75%,
+      100% 100%,
+      0 100%,
+      2% 75%,
+      0 50%,
+      2% 25%
+    );
+    color: var(--color-ink2);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+    white-space: nowrap;
+    pointer-events: none;
+    transform: rotate(-3deg);
+  }
+  /* A line of body text that is a field only when hovered or focused (the steps of an item); a done one is struck through. */
+  .field-plain {
+    background: transparent;
+    border-color: transparent;
+    padding-inline: 0;
+    font-size: 14px;
+    text-overflow: ellipsis;
+  }
+  .field-plain:hover,
+  .field-plain:focus {
+    background: var(--color-surface);
+    border-color: var(--color-line);
+    padding-inline: 10px;
+  }
+  [data-done="true"] > .field-plain,
+  [data-done="true"] .field-plain {
+    color: var(--color-past);
+    text-decoration: line-through;
+  }
+  .btn {
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    padding: 7px 16px;
+    cursor: pointer;
+    transition-property: background-color, box-shadow, transform;
+  }
+  .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    box-shadow: var(--shadow-accent);
+  }
+  .btn-primary:hover {
+    background: var(--color-accent-hover);
+    transform: translateY(-1px);
+  }
+  .btn-primary:active {
+    transform: translateY(1px);
+    box-shadow: none;
+  }
+  /*
+   * Weight: a press sinks the control 1px and, let go, it springs back and settles; the colours
+   * keep the calm curve. A disabled control does not move.
+   */
+  .btn,
+  .btn-small,
+  .btn-icon,
+  .done-toggle {
+    transition-property: background-color, color, border-color, box-shadow, transform;
+    transition-duration:
+      var(--motion-duration), var(--motion-duration), var(--motion-duration),
+      var(--motion-duration), var(--motion-duration-settle);
+    transition-timing-function:
+      var(--motion-ease), var(--motion-ease), var(--motion-ease), var(--motion-ease),
+      var(--motion-spring);
+  }
+  .btn:active:not(:disabled),
+  .btn-small:active:not(:disabled),
+  .btn-icon:active:not(:disabled),
+  .done-toggle:active {
+    transform: translateY(1px);
+  }
+  /* A card that lifts under the pointer is pressed down the same way and settles when let go. */
+  .lift-spring {
+    transition-duration: var(--motion-duration-settle);
+    transition-timing-function: var(--motion-spring);
+  }
+  .btn-large {
+    font-size: 16px;
+    padding: 12px 28px;
+    border-radius: var(--radius-md);
+  }
+  .btn-small {
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--color-surface);
+    color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-xs);
+    padding: 2px 10px;
+    cursor: pointer;
+    transition-property: background-color, color;
+  }
+  .btn-small:hover:not(:disabled, [aria-pressed="true"]) {
+    background: var(--color-accent-soft);
+  }
+  /* Icon-only button: a small square target with a soft border that fills on hover. */
+  .btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--icon-button-size);
+    height: var(--icon-button-size);
+    background: var(--color-raised);
+    color: var(--color-ink);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition-property: background-color, color;
+  }
+  .btn-icon:hover:not(:disabled) {
+    background: var(--color-sunken);
+    color: var(--color-ink);
+  }
+  /*
+   * An armed confirm button keeps its resting colour under the pointer: the bar that empties is
+   * drawn in the colour a hover would give (sunken), so with the pointer on it the bar could not be seen.
+   */
+  .btn-icon.is-armed:hover:not(:disabled) {
+    background: var(--color-raised);
+  }
+  .btn-small.is-armed:hover:not(:disabled, [aria-pressed="true"]) {
+    background: var(--color-surface);
+  }
+  /* A toggle that is on: accent, so it stays visible among the quiet ones. */
+  .btn-icon[aria-pressed="true"] {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+  .btn-icon:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  /* A small button that is a choice: the chosen one is filled (Reached, Pick). */
+  .btn-small[aria-pressed="true"] {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  .btn-small:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+  /* A rule that fades out to the right: under a section title, above the Done band. */
+  .fade-rule {
+    height: 1px;
+    background: var(--divider);
+  }
+  /*
+   * A card that needs attention now (due today or overdue): its border takes a stronger tone mixed
+   * from the danger role, in place of `border-line-soft`. The fill stays, and the Stream bar
+   * (`.category-bar`, defined below) still paints its own left edge.
+   */
+  .alert-edge {
+    border-color: color-mix(in srgb, var(--color-blocked) 55%, var(--color-line-soft));
+  }
+  /*
+   * Stream colour with meaning (design system, Stream colour): a component sets `--category`
+   * (see `category-color.ts`) and adds one of these. The bar is the left edge of a row or card, the
+   * edge is the top of a card; neither draws anything without a `--category`.
+   */
+  .category-bar,
+  .category-edge {
+    position: relative;
+  }
+  /*
+   * The bar is painted as the card's own background, under a transparent left border, so it is
+   * clipped by the card's rounded corners and the selection ring wraps it with no seam. (A separate
+   * narrow element would shrink its corner radius to its own width and stick out at the corners.)
+   */
+  .category-bar {
+    border-left-color: transparent;
+    background-image: linear-gradient(var(--category), var(--category));
+    background-repeat: no-repeat;
+    background-position: left top;
+    background-origin: border-box;
+    background-size: calc(var(--category-edge-size) + 1px) 100%;
+  }
+  .book {
+    position: absolute;
+    bottom: 0;
+    left: 4px;
+    width: 20px;
+    height: 54px;
+    border-radius: 4px 5px 5px 4px / 3px 3px 3px 3px;
+    background-color: var(--category);
+    background-image: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-ink) 34%, transparent) 0,
+      transparent 14%,
+      color-mix(in srgb, var(--color-raised) 28%, transparent) 30%,
+      transparent 50%,
+      color-mix(in srgb, var(--color-ink) 24%, transparent) 100%
+    );
+    box-shadow:
+      1px 1px 1.5px color-mix(in srgb, var(--color-ink) 35%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 16%, transparent);
+    pointer-events: none;
+  }
+  .book i {
+    position: absolute;
+    right: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(
+      color-mix(in srgb, var(--color-raised) 55%, transparent) 0 1px,
+      color-mix(in srgb, var(--color-ink) 34%, transparent) 2px 3px
+    );
+  }
+  .book i:first-child {
+    top: 7px;
+  }
+  .book i:last-child {
+    bottom: 7px;
+  }
+  .book::after {
+    content: attr(data-initial);
+    position: absolute;
+    top: 15px;
+    right: 0;
+    left: 0;
+    color: color-mix(in srgb, var(--color-raised) 58%, transparent);
+    font-family: var(--font-serif);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 12px;
+    text-align: center;
+    text-shadow: 0 1px 0 color-mix(in srgb, var(--color-ink) 28%, transparent);
+  }
+  .category-edge::before {
+    content: "";
+    position: absolute;
+    background: var(--category);
+    pointer-events: none;
+    inset: 0 var(--radius-xl) auto;
+    height: var(--category-edge-size);
+    border-radius: 0 0 var(--category-edge-size) var(--category-edge-size);
+  }
+  /*
+   * Home pieces (design system). The numeral is a big serif digit in the Stream colour (the
+   * accent without one); the hero is the goals block with a warm wash.
+   */
+  .numeral {
+    color: var(--category, var(--color-accent));
+    font-variation-settings: "SOFT" 100;
+  }
+  .hero-surface {
+    background-image: linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--color-accent) 7%, var(--color-surface)),
+      var(--color-surface) 60%
+    );
+  }
+  /* Day-progress ring: the fill grows when an item is done. */
+  .ring-fill {
+    stroke-linecap: round;
+    transition-property: stroke-dasharray;
+  }
+  /* Line icons: always currentColor, thin line; the Icon component picks the size. */
+  .icon {
+    flex-shrink: 0;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    stroke-width: var(--icon-stroke);
+  }
+  /* A count that rolls: both numbers share one cell, so the width is the wider of the two. */
+  .odometer {
+    display: inline-grid;
+    overflow: hidden;
+    justify-items: center;
+  }
+  .odometer > * {
+    grid-area: 1 / 1;
+  }
+  .odometer-in {
+    animation: odometer-in-up 360ms var(--motion-ease) both;
+  }
+  .odometer-out {
+    animation: odometer-out-up 360ms var(--motion-ease) both;
+  }
+  .odometer[data-dir="down"] .odometer-in {
+    animation-name: odometer-in-down;
+  }
+  .odometer[data-dir="down"] .odometer-out {
+    animation-name: odometer-out-down;
+  }
+  @keyframes odometer-in-up {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes odometer-out-up {
+    to {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+  }
+  @keyframes odometer-in-down {
+    from {
+      transform: translateY(-100%);
+    }
+  }
+  @keyframes odometer-out-down {
+    to {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+  }
+  /* The wheel of the logo settles on each eighth of a turn with a small overshoot. */
+  .logo-wheel {
+    transition: rotate 520ms var(--motion-spring);
+  }
+  .icon-logo {
+    width: var(--icon-size-logo);
+    height: var(--icon-size-logo);
+  }
+  .icon-hero {
+    width: var(--icon-size-hero);
+    height: var(--icon-size-hero);
+  }
+  /* The tick of an item that is done: a circle that fills; `pop` plays once when it becomes done. */
+  .done-mark {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border: 1.5px solid var(--color-ink2);
+    border-radius: 9999px;
+    color: var(--color-raised);
+    transition-property: background-color, border-color, box-shadow;
+  }
+  /* The tick as a button: a 28px target round the 24px mark, so the row does not grow. */
+  .done-toggle {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 9999px;
+    cursor: pointer;
+  }
+  .done-mark .icon {
+    width: 14px;
+    height: 14px;
+    stroke-width: 2.6;
+    opacity: 0;
+  }
+  .done-mark-on {
+    background: var(--color-done);
+    border-color: var(--color-done);
+    box-shadow: var(--shadow-done);
+  }
+  .done-mark-on .icon {
+    opacity: 1;
+  }
+  /*
+   * A tick that has just been made, as ink: a drop in the middle of the circle spreads to its rim, the
+   * rim gives a soft ring like a stamp pressed and let go, the circle settles by a hair, and the check
+   * is drawn as the ink arrives. It plays once, only when the item becomes done on screen.
+   */
+  .done-mark-pop {
+    --ink: 0%;
+    background: radial-gradient(
+      circle at 50% 50%,
+      var(--color-done) var(--ink),
+      transparent calc(var(--ink) + 2%)
+    );
+    animation:
+      ink-spread 480ms ease-out forwards,
+      ink-ring 560ms var(--motion-ease),
+      ink-press 360ms var(--motion-spring);
+  }
+  .done-mark-pop .icon path {
+    stroke-dasharray: 24;
+    animation: tick-draw 380ms 240ms var(--motion-ease) backwards;
+  }
+  .done-toggle:hover .done-mark:not(.done-mark-on) {
+    border-color: var(--color-done);
+    background: color-mix(in srgb, var(--color-done) 14%, transparent);
+  }
+  .done-toggle:hover .done-mark-on:not(.done-mark-pop) {
+    background: color-mix(in srgb, var(--color-done) 80%, var(--color-ink));
+  }
+  @keyframes ink-spread {
+    to {
+      --ink: 75%;
+    }
+  }
+  @keyframes ink-ring {
+    from {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-done) 50%, transparent);
+    }
+    to {
+      box-shadow: 0 0 0 6px transparent;
+    }
+  }
+  @keyframes ink-press {
+    0% {
+      transform: scale(0.92);
+    }
+    55% {
+      transform: scale(1.05);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes tick-draw {
+    from {
+      stroke-dashoffset: 24;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  .confirm-bar {
+    position: absolute;
+    inset: 0;
+    background: var(--color-sunken);
+    transform-origin: left;
+    animation: confirm-drain var(--confirm-duration) linear forwards;
+  }
+  @keyframes confirm-drain {
+    from {
+      transform: scaleX(1);
+    }
+    to {
+      transform: scaleX(0);
+    }
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}

@@ -1,0 +1,59 @@
+/* The body of the page and the rules that hold for everything. */
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    background-image: var(--paper-grain);
+    background-size:
+      3px 3px,
+      5px 5px;
+    background-position:
+      0 0,
+      1px 2px;
+    color: var(--color-ink);
+    font: 14px / 1.45 var(--font-sans);
+    /* Times, ages and counts line up (design system, typography). */
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* The serif titles use the soft axis of Fraunces. */
+  .font-serif {
+    font-variation-settings: "SOFT" 100;
+  }
+
+  /* Focus ring: always visible (design system, focus ring); the keyboard selection is the warm one. */
+  :focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+  /*
+   * The keyboard selection ring shows only while the keyboard drives (`data-input="keyboard"` on the
+   * root, set by `input-modality.ts`): never at page load, never after a click, gone when the pointer moves.
+   */
+  html[data-input="keyboard"] .is-selected {
+    outline: 2px solid var(--color-selection-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* How far the ink of a tick has spread from its centre (0% to 75% fills the circle); animated. */
+@property --ink {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

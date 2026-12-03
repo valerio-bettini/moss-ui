@@ -1,0 +1,118 @@
+/*
+ * Theme "Moss and clay" (the default): a deep forest accent, clay as the warm secondary, on the
+ * warm paper. Layer 3 of the theme: it binds each semantic role of `roles.css` to the palette.
+ * Another theme is another file like this one with its own `[data-theme="<name>"]` block and a
+ * value for every role (see the other files of this folder).
+ */
+[data-theme="moss-clay"] {
+  /* Surfaces */
+  --color-background: var(--palette-paper-200);
+  --color-surface: var(--palette-paper-100);
+  --color-raised: var(--palette-paper-50);
+  --color-sunken: var(--palette-paper-300);
+  /* Lines */
+  --color-line: var(--palette-paper-600);
+  --color-line-soft: var(--palette-paper-500);
+  --color-optional-edge: var(--palette-forest-300);
+  /* Text */
+  --color-ink: var(--palette-umber-900);
+  --color-ink2: var(--palette-umber-400);
+  --color-past: var(--palette-umber-300);
+  /* Accent: the action colour (primary button, active navigation, goal numerals, Add buttons) */
+  --color-accent: var(--palette-forest-700);
+  --color-accent-hover: var(--palette-forest-800);
+  --color-accent-soft: var(--palette-forest-100);
+  --color-on-accent: var(--palette-paper-100);
+  /* Warm secondary: In progress and warm emphasis */
+  --color-warm: var(--palette-clay-500);
+  /*
+   * Tertiary: a muted violet, between the indigo and plum Streams, for what is neither the action (moss) nor warm emphasis (clay): the
+   * day arc of Today, and free for a third kind of thing. `-soft` is a wash, `-edge` a border on the paper.
+   */
+  --color-tertiary: var(--palette-violet-600);
+  --color-tertiary-soft: var(--palette-violet-100);
+  --color-tertiary-edge: color-mix(in srgb, var(--color-tertiary) 38%, var(--color-line));
+  /* Rivets (the toast strap): a dark metal, lit at the top left, darker at the edge */
+  --color-rivet-light: var(--palette-iron-300);
+  --color-rivet: var(--palette-iron-600);
+  --color-rivet-dark: var(--palette-iron-900);
+  /* Signals: danger, warning, success */
+  --color-blocked: var(--palette-red-600);
+  --color-recheck: var(--palette-amber-700);
+  --color-done: var(--palette-emerald-600);
+  /* State pills: a soft fill and its ink, both above 4.5:1 */
+  --color-pill-todo: var(--palette-paper-400);
+  --color-pill-todo-ink: var(--palette-umber-500);
+  --color-pill-progress: var(--palette-clay-100);
+  --color-pill-progress-ink: var(--palette-clay-800);
+  --color-pill-monitor: var(--palette-amber-100);
+  --color-pill-monitor-ink: var(--palette-amber-800);
+  --color-pill-done: var(--palette-emerald-100);
+  --color-pill-done-ink: var(--palette-emerald-800);
+  --color-pill-blocked: var(--palette-red-100);
+  --color-pill-blocked-ink: var(--palette-red-800);
+  /*
+   * Marks: a meeting row says its role in its background. Hosting: a warm clay wash and a stronger
+   * clay border; optional: a quiet stone wash (the dashed border is optional-edge); normal: the
+   * plain surface. Then the selection and focus rings.
+   */
+  --color-host-wash: color-mix(in srgb, var(--color-warm) 14%, var(--color-surface));
+  --color-host-edge: color-mix(in srgb, var(--color-warm) 45%, var(--color-line-soft));
+  --color-optional-wash: color-mix(in srgb, var(--color-ink2) 8%, var(--color-surface));
+  --color-selection-ring: var(--color-accent);
+  --color-focus-ring: var(--palette-umber-900);
+  /*
+   * Depth, the mockup's elevation tokens by level (contact + near + ambient, one warm shadow
+   * colour): `card` is level 1 (a row, a Board card, a pill), `raised` level 2 (a container: the
+   * Today cards, the Streams groups, the tables), `lift` level 3 (a row under the pointer, an open
+   * picker), `sunken` the inset (a Board column, the rail, the day track), `float` a modal or menu.
+   */
+  --shadow-card:
+    0 1px 0 rgb(var(--palette-white-rgb) / 0.85) inset,
+    0 1px 1px rgb(var(--palette-shadow-rgb) / 0.07),
+    0 3px 6px -2px rgb(var(--palette-shadow-rgb) / 0.09),
+    0 12px 24px -12px rgb(var(--palette-shadow-rgb) / 0.15);
+  --shadow-raised:
+    0 1px 0 rgb(var(--palette-white-rgb) / 0.9) inset,
+    0 1px 2px rgb(var(--palette-shadow-rgb) / 0.09),
+    0 6px 12px -4px rgb(var(--palette-shadow-rgb) / 0.13),
+    0 24px 40px -18px rgb(var(--palette-shadow-rgb) / 0.26);
+  --shadow-lift:
+    0 1px 0 rgb(var(--palette-white-rgb) / 0.9) inset,
+    0 2px 3px rgb(var(--palette-shadow-rgb) / 0.1),
+    0 10px 18px -6px rgb(var(--palette-shadow-rgb) / 0.18),
+    0 30px 50px -20px rgb(var(--palette-shadow-rgb) / 0.32);
+  --shadow-sunken:
+    inset 0 2px 5px rgb(var(--palette-shadow-rgb) / 0.11),
+    inset 0 0 0 1px rgb(var(--palette-shadow-rgb) / 0.05);
+  --shadow-footer: 0 -8px 16px -10px rgb(var(--palette-shadow-rgb) / 0.2);
+  --shadow-float:
+    0 4px 10px rgb(var(--palette-shadow-rgb) / 0.12),
+    0 22px 44px -12px rgb(var(--palette-shadow-rgb) / 0.35);
+  --shadow-accent: 0 2px 6px -1px color-mix(in srgb, var(--color-accent) 45%, transparent);
+  --shadow-key: 0 1px 0 var(--color-line-soft);
+  /* The goal numeral's tile: a lit top edge, a thin accent ring and a soft accent shadow under it */
+  --shadow-tile:
+    0 1px 0 rgb(var(--palette-white-rgb) / 0.8) inset,
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 22%, transparent),
+    0 4px 8px -4px color-mix(in srgb, var(--color-accent) 40%, transparent);
+  /* The green check of a finished goal: a soft green shadow under it */
+  --shadow-done: 0 2px 4px -1px color-mix(in srgb, var(--color-done) 55%, transparent);
+  /*
+   * The meeting on now: the accent edge inside, a green glow and a soft shadow under it. It reaches
+   * at most 8px to the sides and about 16px below, so the scroll box that holds the meetings (8px at the
+   * sides, 16px below) never cuts it.
+   */
+  --shadow-now:
+    inset 5px 0 0 var(--color-accent),
+    0 1px 0 rgb(var(--palette-white-rgb) / 0.7) inset,
+    0 2px 4px rgb(var(--palette-shadow-rgb) / 0.1),
+    0 6px 12px -4px color-mix(in srgb, var(--color-accent) 42%, transparent),
+    0 12px 16px -10px rgb(var(--palette-shadow-rgb) / 0.3);
+  /* A rule under a section title: the line colour, fading out to the right */
+  --divider: linear-gradient(90deg, var(--color-line) 0, var(--color-line-soft) 55%, transparent);
+  /* Paper grain on the page background: two sparse dot layers, no image file */
+  --paper-grain:
+    radial-gradient(rgb(var(--palette-grain-rgb) / 0.028) 0.7px, transparent 0.8px),
+    radial-gradient(rgb(var(--palette-grain-rgb) / 0.018) 0.7px, transparent 0.8px);
+}

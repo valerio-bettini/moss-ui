@@ -1,0 +1,132 @@
+/*
+ * Layer 2, the semantic roles: the names components use (`bg-accent`, `text-ink`, `shadow-card`,
+ * `var(--color-line)` in `styles.css`). This file only registers each role with Tailwind, with a
+ * placeholder that is loud on purpose (magenta, no shadow): the value of every role comes from a
+ * theme file, `[data-theme="<name>"]` in `theme-<name>.css`. A role added here must be given a value
+ * in every theme file (the theme guard test fails otherwise). Names:
+ *   surfaces   background, surface, raised, sunken
+ *   lines      line, line-soft, optional-edge
+ *   text       ink, ink2, past (muted text, a meeting that is over)
+ *   accent     accent, accent-hover, accent-soft, on-accent (the action colour)
+ *   warm       warm (the secondary, for In progress and warm emphasis)
+ *   tertiary   tertiary, tertiary-soft, tertiary-edge (a calm blue for what is neither action nor
+ *              warning: the day arc; free to use for a third kind of thing)
+ *   signals    blocked (danger), recheck (warning), done (success)
+ *   pills      pill-<state> (fill) and pill-<state>-ink, for todo, progress, monitor, done, blocked
+ *   marks      host-wash and host-edge (a meeting I host: a warm background and border),
+ *              optional-wash (an optional meeting: a quiet stone background), selection-ring, focus-ring
+ *   depth      shadow-* (card: level 1, raised: level 2, lift: level 3 and a row under the pointer,
+ *              sunken: the inset, float, accent, key, footer, now: the row on now, tile: the goal numeral,
+ *              done: the green check), paper-grain, divider (a rule that fades out)
+ */
+@theme static {
+  --color-background: magenta;
+  --color-surface: magenta;
+  --color-raised: magenta;
+  --color-sunken: magenta;
+  --color-line: magenta;
+  --color-line-soft: magenta;
+  --color-optional-edge: magenta;
+  --color-ink: magenta;
+  --color-ink2: magenta;
+  --color-past: magenta;
+  --color-accent: magenta;
+  --color-accent-hover: magenta;
+  --color-accent-soft: magenta;
+  --color-on-accent: magenta;
+  --color-warm: magenta;
+  --color-tertiary: magenta;
+  --color-tertiary-soft: magenta;
+  --color-tertiary-edge: magenta;
+  --color-rivet-light: magenta;
+  --color-rivet: magenta;
+  --color-rivet-dark: magenta;
+  --color-blocked: magenta;
+  --color-recheck: magenta;
+  --color-done: magenta;
+  --color-pill-todo: magenta;
+  --color-pill-todo-ink: magenta;
+  --color-pill-progress: magenta;
+  --color-pill-progress-ink: magenta;
+  --color-pill-monitor: magenta;
+  --color-pill-monitor-ink: magenta;
+  --color-pill-done: magenta;
+  --color-pill-done-ink: magenta;
+  --color-pill-blocked: magenta;
+  --color-pill-blocked-ink: magenta;
+  --color-host-wash: magenta;
+  --color-host-edge: magenta;
+  --color-optional-wash: magenta;
+  --color-selection-ring: magenta;
+  --color-focus-ring: magenta;
+}
+
+/*
+ * The shadows are NOT in `@theme`: Tailwind copies a theme shadow into its utility when it builds,
+ * so a theme file's value would never reach `shadow-card` (every shadow rendered as none). Plain
+ * custom properties (placeholder: no shadow) are set by the theme file, and the utilities below read
+ * them at run time.
+ */
+:root {
+  --shadow-card: none;
+  --shadow-raised: none;
+  --shadow-float: none;
+  --shadow-sunken: none;
+  --shadow-accent: none;
+  --shadow-key: none;
+  --shadow-footer: none;
+  --shadow-now: none;
+  --shadow-lift: none;
+  --shadow-tile: none;
+  --shadow-done: none;
+}
+
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+@utility shadow-raised {
+  box-shadow: var(--shadow-raised);
+}
+@utility shadow-float {
+  box-shadow: var(--shadow-float);
+}
+@utility shadow-sunken {
+  box-shadow: var(--shadow-sunken);
+}
+@utility shadow-accent {
+  box-shadow: var(--shadow-accent);
+}
+@utility shadow-key {
+  box-shadow: var(--shadow-key);
+}
+@utility shadow-footer {
+  box-shadow: var(--shadow-footer);
+}
+@utility shadow-now {
+  box-shadow: var(--shadow-now);
+}
+@utility shadow-lift {
+  box-shadow: var(--shadow-lift);
+}
+@utility shadow-tile {
+  box-shadow: var(--shadow-tile);
+}
+@utility shadow-done {
+  box-shadow: var(--shadow-done);
+}
+
+/* Not a Tailwind namespace, so it must always be emitted. */
+@theme static {
+  --paper-grain: none;
+  --divider: none;
+}
+
+/*
+ * What a coloured thing reads: the component sets `--category` to one of the Stream colours. The
+ * tint is the solid colour mixed with the surface, defined once for all ten; text stays in the ink.
+ */
+@theme inline {
+  --color-category: var(--category);
+  --color-category-tint: color-mix(in srgb, var(--category) 16%, var(--color-surface));
+  --color-category-edge: color-mix(in srgb, var(--category) 38%, var(--color-line));
+}

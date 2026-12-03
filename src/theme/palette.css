@@ -1,0 +1,54 @@
+/*
+ * Layer 1, the palette: raw colours named by hue and step, with no meaning. Nothing outside this
+ * folder reads these names; a theme file (`theme-*.css`) binds them to the semantic roles of
+ * `roles.css`. Steps run from light (50) to dark (900). This is the only place, with
+ * `category-colors.css`, where a hex colour is written (the theme guard checks it).
+ */
+:root {
+  /* Paper: the warm neutrals of surfaces and lines. */
+  --palette-paper-50: #fffefa;
+  --palette-paper-100: #fffcf5;
+  --palette-paper-200: #f7f1e6;
+  --palette-paper-300: #efe6d3;
+  --palette-paper-400: #ebe0c8;
+  --palette-paper-500: #e7dcc6;
+  --palette-paper-600: #d2c5ac;
+  /* Umber: the dark browns of text. */
+  --palette-umber-300: #756957;
+  --palette-umber-400: #5a4e3e;
+  --palette-umber-500: #54483a;
+  --palette-umber-900: #1f1a14;
+  /* Forest: a deep, slightly cool green. */
+  --palette-forest-100: #d9eae3;
+  --palette-forest-300: #8fb0a3;
+  --palette-forest-700: #2d5a4a;
+  --palette-forest-800: #21463a;
+  /* Violet: a muted blue-violet (the tertiary of the design system), between the indigo and plum Streams. */
+  --palette-violet-100: #e3dff2;
+  --palette-violet-600: #6a5cab;
+  --palette-violet-800: #453a7a;
+  /* Iron: the dark warm metal of a rivet, from its lit side to its shade. */
+  --palette-iron-300: #8c7f6a;
+  --palette-iron-600: #4a3f2f;
+  --palette-iron-900: #2a2318;
+  /* Clay: a warm earth red. */
+  --palette-clay-100: #f1d6c4;
+  --palette-clay-500: #a5603e;
+  --palette-clay-800: #743818;
+  /* Red */
+  --palette-red-100: #fad4d1;
+  --palette-red-600: #c62828;
+  --palette-red-800: #8f1414;
+  /* Amber */
+  --palette-amber-100: #f6e2ae;
+  --palette-amber-700: #8a5a00;
+  --palette-amber-800: #6b4500;
+  /* Emerald */
+  --palette-emerald-100: #cfe9dc;
+  --palette-emerald-600: #1a7a4c;
+  --palette-emerald-800: #145232;
+  /* Channels (space-separated rgb) for shadows and the paper grain, which need an alpha. */
+  --palette-white-rgb: 255 255 255;
+  --palette-shadow-rgb: 70 45 10;
+  --palette-grain-rgb: 90 60 20;
+}

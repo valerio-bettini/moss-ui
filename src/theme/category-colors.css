@@ -1,0 +1,18 @@
+/*
+ * Stream colours (design system, Stream colour): the closed list of
+ * `shared/domain/stream-colors.ts`, each a solid colour (bar and dot) that is also the base of its
+ * tint. They belong to the data, not to a theme, so no theme file overrides them. `static` emits
+ * them all, since a component picks one by name at run time.
+ */
+@theme static {
+  --color-category-ochre: #a8741a;
+  --color-category-olive: #6b7a2a;
+  --color-category-moss: #3f6b4a;
+  --color-category-teal: #2f6f73;
+  --color-category-sky: #3b6a8f;
+  --color-category-indigo: #4f5ba3;
+  --color-category-plum: #7a4a8c;
+  --color-category-rose: #a8506b;
+  --color-category-clay: #a5603e;
+  --color-category-slate: #5e6b78;
+}

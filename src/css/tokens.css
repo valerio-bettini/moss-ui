@@ -1,0 +1,89 @@
+/* Tokens of the design system: type, shape, layout measures of the shell and motion (no colour: colours are roles of the theme). */
+@theme {
+  /*
+   * Fonts: the approved mockup names Fraunces and Instrument Sans but renders the system fonts
+   * after them on a Mac (Iowan Old Style, Avenir Next), and those looked nicer. So
+   * the system fonts come first here too, and the bundled Fraunces and Instrument Sans (`main.tsx`,
+   * variable, latin, with the italic) only serve where the system has neither.
+   */
+  --font-serif:
+    "Iowan Old Style", "Palatino Linotype", Palatino, "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-sans: "Avenir Next", "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 6px;
+  /* Type scale of the design system that Tailwind does not have by default */
+  --text-page-title: 28px;
+  --text-greeting: 30px;
+  --text-greeting--line-height: 1.08;
+  --text-greeting--letter-spacing: -0.005em;
+  /* A title of a section or block: 20px on a tight line, as the mockup. */
+  --text-block: 20px;
+  --text-block--line-height: 1.2;
+  --text-column-title: 15px;
+  --text-note: 13px;
+  --text-nav: 15px;
+  --text-nav-hint: 11px;
+  --text-key-hint: 10px;
+  --text-stream-name: 17px;
+  /* The title of a weekly goal on the Home: the biggest text of the goal, bigger than a section title. */
+  --text-goal-title: 22px;
+  --text-numeral-tile: 26px;
+  --font-weight-strong: 550;
+  /* Layout measures of the design system */
+  --spacing-page-x: 28px;
+  /* The columns of the pages (one per kind of page, see `page-width.ts`); the header and the Capture
+     field line up with the column of the page showing. Below them a page fills the window. */
+  --container-page: 1240px;
+  /* 1120 too: at 1040 the Streams table would fold its signals under the task (container < 62rem) and
+     People would leave its table 500px beside the pane. Its own role, so it can be tuned alone. */
+  --container-reading: 1120px;
+  --container-board: 1360px;
+  --spacing-panel: 340px;
+  --spacing-pane: 460px;
+  --spacing-rail-narrow: 270px;
+  /* The meetings rail of Today. */
+  --spacing-rail-wide: 360px;
+  /* The footer is always in view: its height, and what a sticky side panel leaves free (the top
+     gap, the footer and a gap above it). */
+  --spacing-footer: 3rem;
+  /* The header stays at the top while the page scrolls: a fixed height, so what sticks under it (the
+     item panel, a pane) knows where to start: the header and a gap. */
+  --spacing-header: 4rem;
+  --spacing-sticky-top: calc(var(--spacing-header) + 1.5rem);
+  --spacing-pane-max: calc(100vh - var(--spacing-sticky-top) - 4.5rem);
+  /* The item panel starts below the page header and the Stream filter when the page is not
+     scrolled yet, so it leaves more free than a pane that sticks to the top: its footer actions
+     must stay clear of the page footer. */
+  --spacing-panel-max: calc(100vh - var(--spacing-sticky-top) - 4.5rem);
+  --spacing-chip-y: 3px;
+  /* Motion: one duration and one easing for every transition (hover, pill, ring). */
+  --default-transition-duration: var(--motion-duration);
+  --default-transition-timing-function: var(--motion-ease);
+}
+
+/* Not a Tailwind namespace, so it must always be emitted */
+@theme static {
+  --confirm-duration: 4000ms;
+  --motion-duration: 150ms;
+  /*
+   * The one curve of the app: quick to start, a soft landing. `--motion-spring` is the same with a
+   * small overshoot, for what is let go of (a pressed control, a dropped card): it settles.
+   */
+  --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --motion-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --motion-duration-settle: 220ms;
+  /* The Board's item panel slides in and out a little slower than a hover. */
+  --motion-duration-panel: 200ms;
+  /* Stream bar (left of a row or card) and top edge (a card): thickness */
+  --category-edge-size: 4px;
+  /* Icons (design system, Icon): size, logo size and line weight are tokens. */
+  --icon-button-size: 28px;
+  --icon-size: 16px;
+  --icon-size-logo: 26px;
+  --icon-size-hero: 56px;
+  --icon-stroke: 1.5;
+}
