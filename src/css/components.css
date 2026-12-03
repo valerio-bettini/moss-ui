@@ -738,8 +738,8 @@
    * category colour, echoing the category bar of cards.
    */
   .category-chip {
-    border: 1px solid var(--color-category-edge);
-    border-left: 3.5px solid var(--color-category);
+    border: 1px solid color-mix(in srgb, var(--category) 38%, var(--color-line));
+    border-left: 3.5px solid var(--category);
     border-radius: 5px;
     padding: 0 8px 0 7px;
     font-weight: 500;
@@ -759,15 +759,15 @@
       box-shadow var(--motion-duration) var(--motion-ease);
   }
   .sub-category-chip[data-coloured="true"] {
-    border-color: var(--color-category-stroke);
+    border-color: color-mix(in srgb, var(--category) 84%, var(--color-ink));
   }
   .sub-category-chip[data-selected="true"] {
     background: var(--color-sunken);
     box-shadow: 0 0 0 1px var(--color-ink);
   }
   .sub-category-chip[data-coloured="true"][data-selected="true"] {
-    background: var(--color-category-tint);
-    box-shadow: 0 0 0 1px var(--color-category-stroke);
+    background: color-mix(in srgb, var(--category) 16%, var(--color-surface));
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--category) 84%, var(--color-ink));
   }
   .sub-category-chip:focus-visible {
     outline: 2px solid var(--color-focus-ring);

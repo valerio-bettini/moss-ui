@@ -63,6 +63,16 @@ describe('roles.css', () => {
       expect(roles, name).toContain(`@utility ${name.slice(2)} {\n  box-shadow: var(${name});`)
     }
   })
+
+  it('never reads @theme inline category variables from components.css (Tailwind inlines them only into utilities)', () => {
+    const inlineVars = [...declarations(roles.split('@theme inline')[1] ?? '').keys()]
+    const componentsCss = read('../css/components.css')
+    for (const name of inlineVars) {
+      expect(componentsCss, `components.css must not read var(${name})`).not.toContain(
+        `var(${name})`,
+      )
+    }
+  })
 })
 
 describe.each(themeFiles)('theme file %s', (file) => {
