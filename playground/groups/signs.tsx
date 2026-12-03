@@ -1,5 +1,6 @@
 import {
   CATEGORY_BAR,
+  CATEGORY_COLORS,
   CATEGORY_EDGE,
   CATEGORY_TINT,
   CategoryChip,
@@ -20,6 +21,7 @@ import {
   PersonChip,
   Signal,
   StatusIndicator,
+  SubCategoryChip,
   Tag,
   categoryStyle,
   cx,
@@ -40,6 +42,59 @@ function Chips() {
         Removable
       </PersonChip>
       <Tag>Led</Tag>
+    </div>
+  )
+}
+
+function SubCategoryChips() {
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center gap-2">
+        {CATEGORY_COLORS.map((color) => (
+          <SubCategoryChip key={color} color={color}>
+            {color}
+          </SubCategoryChip>
+        ))}
+        <SubCategoryChip color={null}>neutral</SubCategoryChip>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <SubCategoryChip color="teal">normal</SubCategoryChip>
+        <SubCategoryChip color="teal" selected>
+          selected
+        </SubCategoryChip>
+        <SubCategoryChip color="plum" onRemove={() => {}} removeLabel="Remove">
+          removable
+        </SubCategoryChip>
+        <SubCategoryChip color="ochre" selected onRemove={() => {}} removeLabel="Remove">
+          selected removable
+        </SubCategoryChip>
+      </div>
+      <div className="flex flex-col gap-2 rounded-md border border-line-soft bg-surface p-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <PersonChip>Ada R.</PersonChip>
+          <CategoryChip name="Design" color="teal" />
+          <SubCategoryChip color="teal">typography</SubCategoryChip>
+          <SubCategoryChip color="teal" onRemove={() => {}} removeLabel="Remove">
+            spacing
+          </SubCategoryChip>
+        </div>
+        <p className="text-note text-ink">
+          Notes with <PersonChip>Ada R.</PersonChip> on <CategoryChip name="Design" color="indigo" />{' '}
+          about{' '}
+          <SubCategoryChip color="indigo" selected>
+            hierarchy
+          </SubCategoryChip>{' '}
+          and <SubCategoryChip color="indigo">rhythm</SubCategoryChip>.
+        </p>
+        <div className="flex flex-wrap items-center gap-1.5 grayscale">
+          <PersonChip>Ada R.</PersonChip>
+          <CategoryChip name="Design" color="teal" />
+          <SubCategoryChip color="teal">typography</SubCategoryChip>
+          <SubCategoryChip color="teal" selected>
+            selected
+          </SubCategoryChip>
+        </div>
+      </div>
     </div>
   )
 }
@@ -153,6 +208,17 @@ export const signs: Group = {
       use: 'A label in a pill: neutral, with an icon, small, tinted in a category colour, a person (soft clay tint, optionally removable), or a stronger tag for the kind of a thing.',
       typical: 'a Stream on a card, a person on a note, "Led" on a contribution',
       example: Chips,
+    },
+    {
+      id: 'sub-category-chip',
+      title: 'Sub-category chip',
+      covers: ['SubCategoryChip'],
+      kind: 'specific',
+      use: 'A sub-category belonging to a category: rectangular with small corners, a 1.5px border in the category colour, a solid dot before the label and a neutral surface so it stands apart from CategoryChip and PersonChip even without colour.',
+      when: 'an item belongs to a category and sits beside CategoryChip and PersonChip, read-only or removable (with onRemove and removeLabel) and optionally marked selected.',
+      avoid: 'using it as a clickable filter toggle (use FilterChip instead).',
+      example: SubCategoryChips,
+      code: '<SubCategoryChip color="teal">typography</SubCategoryChip>',
     },
     {
       id: 'marks',

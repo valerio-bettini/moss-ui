@@ -733,6 +733,45 @@
       transform: scaleX(0);
     }
   }
+  /*
+   * A coloured category chip (`CategoryChip`): a soft label with a solid left stripe in the
+   * category colour, echoing the category bar of cards.
+   */
+  .category-chip {
+    border-radius: 5px;
+    border-left: 3.5px solid var(--color-category);
+    padding-left: 7px;
+    font-weight: 500;
+  }
+  /*
+   * A sub-category chip (`SubCategoryChip`): rectangular with crisp 2px corners, a 1.5px stroke in
+   * the category colour and a neutral surface, distinct in shape from pill chips even without colour.
+   */
+  .sub-category-chip {
+    border: 1.5px solid var(--color-line);
+    border-radius: 2px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    transition:
+      background-color var(--motion-duration) var(--motion-ease),
+      border-color var(--motion-duration) var(--motion-ease),
+      box-shadow var(--motion-duration) var(--motion-ease);
+  }
+  .sub-category-chip[data-coloured="true"] {
+    border-color: var(--color-category-stroke);
+  }
+  .sub-category-chip[data-selected="true"] {
+    background: var(--color-sunken);
+    box-shadow: 0 0 0 1px var(--color-ink);
+  }
+  .sub-category-chip[data-coloured="true"][data-selected="true"] {
+    background: var(--color-category-tint);
+    box-shadow: 0 0 0 1px var(--color-category-stroke);
+  }
+  .sub-category-chip:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
   .sr-only {
     position: absolute;
     width: 1px;

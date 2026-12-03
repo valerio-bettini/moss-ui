@@ -158,6 +158,20 @@ A label in a pill: neutral, with an icon, small, tinted in a category colour, a 
 
 **Typical use:** a Stream on a card, a person on a note, "Led" on a contribution (an example, not a rule).
 
+### Sub-category chip
+
+*for one purpose* · `SubCategoryChip`
+
+A sub-category belonging to a category: rectangular with small corners, a 1.5px border in the category colour, a solid dot before the label and a neutral surface so it stands apart from CategoryChip and PersonChip even without colour.
+
+**Use it when** an item belongs to a category and sits beside CategoryChip and PersonChip, read-only or removable (with onRemove and removeLabel) and optionally marked selected.
+
+**Not for** using it as a clickable filter toggle (use FilterChip instead).
+
+```tsx
+<SubCategoryChip color="teal">typography</SubCategoryChip>
+```
+
 ### Counts, badges, dots and status
 
 *common piece* · `CountBadge`, `OrderBadge`, `DueDot`, `StatusIndicator`, `Monogram`, `ColorDot`, `KeyHint`

@@ -111,6 +111,7 @@ describe.each(themeFiles)('theme file %s', (file) => {
       ['ink', 'background'],
       ['ink', 'raised'],
       ['ink', 'accent-soft'],
+      ['ink', 'pill-progress'],
       ['ink', 'host-wash'],
       ['ink', 'optional-wash'],
       ['past', 'optional-wash'],
@@ -128,6 +129,39 @@ describe.each(themeFiles)('theme file %s', (file) => {
     for (const [fg, bg] of pairs) {
       const ratio = contrast(colour(theme, fg), colour(theme, bg))
       expect(ratio, `${fg} on ${bg}`).toBeGreaterThanOrEqual(MIN_CONTRAST)
+    }
+  })
+
+  it('keeps category chip text and borders readable (4.5:1) for every category colour', () => {
+    const derived = declarations(roles.split('@theme inline')[1] ?? '')
+    const strokeDecl = derived.get('--color-category-stroke') ?? ''
+    const tintDecl = derived.get('--color-category-tint') ?? ''
+    const strokeMatch =
+      /^color-mix\(in srgb, var\(--category\) (\d+)%, var\((--[\w-]+)\)\)$/.exec(strokeDecl)
+    const tintMatch =
+      /^color-mix\(in srgb, var\(--category\) (\d+)%, var\((--[\w-]+)\)\)$/.exec(tintDecl)
+    expect(strokeMatch, '--color-category-stroke is a color-mix of --category').toBeTruthy()
+    expect(tintMatch, '--color-category-tint is a color-mix of --category').toBeTruthy()
+
+    const ink = colour(theme, 'ink')
+    const surface = colour(theme, 'surface')
+    const background = colour(theme, 'background')
+    const strokeMixWith = resolve(theme, strokeMatch?.[2] ?? '')
+    const strokePct = Number(strokeMatch?.[1] ?? 0)
+    const tintMixWith = resolve(theme, tintMatch?.[2] ?? '')
+    const tintPct = Number(tintMatch?.[1] ?? 0)
+
+    for (const c of CATEGORY_COLORS) {
+      const hex = categoryValues.get(`--color-category-${c}`) ?? ''
+      const stroke = mix(hex, strokePct, strokeMixWith)
+      const tint = mix(hex, tintPct, tintMixWith)
+      expect(contrast(stroke, surface), `${c} stroke on surface`).toBeGreaterThanOrEqual(
+        MIN_CONTRAST,
+      )
+      expect(contrast(stroke, background), `${c} stroke on background`).toBeGreaterThanOrEqual(
+        MIN_CONTRAST,
+      )
+      expect(contrast(ink, tint), `ink on ${c} tint`).toBeGreaterThanOrEqual(MIN_CONTRAST)
     }
   })
 

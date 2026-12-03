@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react'
-import type { CategoryColor } from './theme/category-colors.ts'
+import { isCategoryColor, type CategoryColor } from './theme/category-colors.ts'
 import { Icon, type IconName } from './Icon.tsx'
 import { ColorDot } from './ColorDot.tsx'
 import { cx } from './cx.ts'
@@ -11,8 +11,8 @@ const ROOMY = 'px-2 leading-5'
 /** The small size: a pill in a row of pills (the people of a card). */
 const SMALL = 'px-1.5 leading-4'
 const NEUTRAL = 'border-line bg-surface text-ink2'
-/** A person: a soft terracotta tint, since people have no colour of their own. */
-export const PERSON_TINT = 'border-accent/25 bg-accent-soft text-ink'
+/** A person: a soft clay tint in a full pill, since people have no colour of their own. */
+export const PERSON_TINT = 'rounded-full border-pill-progress-ink/25 bg-pill-progress text-ink'
 const SOFT_CHOSEN = 'border-accent bg-accent-soft text-ink'
 
 /**
@@ -70,7 +70,7 @@ export function CategoryChip({
   className?: string
 }) {
   return (
-    <Chip categoryColor={color} className={className}>
+    <Chip categoryColor={color} className={cx(color && 'category-chip', className)}>
       {name}
     </Chip>
   )
@@ -123,19 +123,82 @@ export function PersonChip({
     )
   }
   return (
-    <span className={cx(CHIP, ROOMY, PERSON_TINT, 'inline-flex items-center gap-1 pr-1')}>
+    <span className={cx(CHIP, ROOMY, PERSON_TINT, 'inline-flex items-center gap-1 pr-1.5')}>
       <Icon name="owner" />
       <span className="truncate">{children}</span>
       <button
         type="button"
         title={removeLabel}
         disabled={removing}
-        className="inline-flex cursor-pointer items-center rounded-pill text-ink2 hover:text-ink disabled:cursor-default disabled:opacity-60"
+        className="inline-flex cursor-pointer items-center rounded-full text-ink2 hover:text-ink disabled:cursor-default disabled:opacity-60"
         onClick={onRemove}
       >
         <Icon name="close" tone="inherit" />
         <span className="sr-only">{removeLabel}</span>
       </button>
+    </span>
+  )
+}
+
+/**
+ * A sub-category belonging to a category, distinct in shape from pill chips: rectangular with small
+ * corners, a 1.5px border in the category colour, a solid dot before the label and a neutral
+ * surface. With `onRemove` a small close button ends the chip (`removeLabel` comes from the app;
+ * `removing` disables it while the change is saved). `selected` marks it as chosen.
+ */
+export function SubCategoryChip({
+  color,
+  selected,
+  onRemove,
+  removeLabel,
+  removing,
+  className,
+  style,
+  children,
+  ...rest
+}: Omit<HTMLAttributes<HTMLSpanElement>, 'color'> & {
+  color?: CategoryColor | null | undefined
+  selected?: boolean
+  onRemove?: () => void
+  removeLabel?: string
+  removing?: boolean
+}) {
+  const validColor = isCategoryColor(color) ? color : null
+  const tint = { ...categoryStyle(validColor), ...style }
+  return (
+    <span
+      data-coloured={validColor ? 'true' : undefined}
+      data-selected={selected ? 'true' : undefined}
+      className={cx(
+        'sub-category-chip inline-flex max-w-full items-center gap-1.5 whitespace-nowrap font-sans text-xs',
+        ROOMY,
+        selected ? 'font-semibold' : 'font-normal',
+        onRemove && 'pr-1',
+        className,
+      )}
+      style={tint}
+      {...rest}
+    >
+      <span
+        aria-hidden="true"
+        className={cx(
+          'inline-block size-2 shrink-0 rounded-full',
+          validColor ? 'bg-category' : 'bg-ink2/40',
+        )}
+      />
+      <span className="truncate">{children}</span>
+      {onRemove && (
+        <button
+          type="button"
+          title={removeLabel}
+          disabled={removing}
+          className="inline-flex cursor-pointer items-center rounded-xs text-ink2 hover:text-ink disabled:cursor-default disabled:opacity-60"
+          onClick={onRemove}
+        >
+          <Icon name="close" tone="inherit" />
+          <span className="sr-only">{removeLabel}</span>
+        </button>
+      )}
     </span>
   )
 }

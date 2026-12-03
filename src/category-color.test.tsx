@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { CATEGORY_COLORS } from './theme/category-colors.ts'
 import { Card } from './Card.tsx'
-import { Chip, FilterChip, CategoryChip } from './Chip.tsx'
+import { Chip, FilterChip, CategoryChip, SubCategoryChip } from './Chip.tsx'
 import { ColorSwatches } from './ColorSwatches.tsx'
 import { KeyHints } from './KeyHints.tsx'
 import { ListToolbar } from './ListToolbar.tsx'
@@ -42,6 +42,54 @@ describe('coloured Chip', () => {
 
   it('tints a Chip without an icon too', () => {
     expect(html(<Chip categoryColor="sky">x</Chip>)).toContain('bg-category-tint')
+  })
+})
+
+describe('SubCategoryChip', () => {
+  it('draws a neutral rectangular chip with a dot when no valid colour is given', () => {
+    const markup = html(<SubCategoryChip color={null}>detail</SubCategoryChip>)
+    expect(text(markup)).toBe('detail')
+    expect(markup).toContain('sub-category-chip')
+    expect(markup).not.toContain('data-coloured="true"')
+    expect(markup).not.toContain('--category')
+    expect(markup).toContain('bg-ink2/40')
+  })
+
+  it('ignores an invalid colour value at runtime', () => {
+    const markup = html(
+      <SubCategoryChip color={'not-a-colour' as never}>detail</SubCategoryChip>,
+    )
+    expect(markup).not.toContain('data-coloured="true"')
+    expect(markup).not.toContain('--category')
+  })
+
+  it('uses the category colour for its border and dot while keeping children intact', () => {
+    const markup = html(<SubCategoryChip color="teal">detail</SubCategoryChip>)
+    expect(text(markup)).toBe('detail')
+    expect(markup).toContain('data-coloured="true"')
+    expect(markup).toContain('--category:var(--color-category-teal)')
+    expect(markup).toContain('bg-category')
+  })
+
+  it('marks the selected state visually without making the chip a button', () => {
+    const markup = html(
+      <SubCategoryChip color="ochre" selected>
+        focus
+      </SubCategoryChip>,
+    )
+    expect(markup).toMatch(/^<span /)
+    expect(markup).toContain('data-selected="true"')
+    expect(markup).not.toContain('aria-pressed')
+  })
+
+  it('renders a remove button with the app label when onRemove is provided', () => {
+    const markup = html(
+      <SubCategoryChip color="plum" onRemove={() => {}} removeLabel="Remove item" removing>
+        tag
+      </SubCategoryChip>,
+    )
+    expect(markup).toContain('<button type="button" title="Remove item" disabled=""')
+    expect(markup).toContain('<span class="sr-only">Remove item</span>')
   })
 })
 

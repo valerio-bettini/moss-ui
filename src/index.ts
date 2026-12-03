@@ -28,6 +28,7 @@ export {
   PersonChip,
   CategoryChip,
   CategoryPickChip,
+  SubCategoryChip,
   Tag,
 } from './Chip.tsx'
 export { CountBadge } from './CountBadge.tsx'
