@@ -110,18 +110,36 @@ function Options() {
   const [active, setActive] = useState(0)
   const ref = useRef(null)
   return (
-    <div ref={ref} className="w-56 rounded-lg border border-line bg-raised p-1">
-      {['First', 'Second', 'Third'].map((label, i) => (
-        <ListOption
-          key={label}
-          active={active === i}
-          selected={i === 1}
-          onHover={() => setActive(i)}
-          onChoose={() => setActive(i)}
-        >
-          {label}
-        </ListOption>
-      ))}
+    <div className="flex flex-col gap-2">
+      <div
+        ref={ref}
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault()
+            setActive((i) => (i + 1) % 3)
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault()
+            setActive((i) => (i + 2) % 3)
+          }
+        }}
+        className="w-56 rounded-lg border border-line bg-raised p-1"
+      >
+        {['First', 'Second', 'Third'].map((label, i) => (
+          <ListOption
+            key={label}
+            active={active === i}
+            selected={i === 1}
+            onHover={() => setActive(i)}
+            onChoose={() => setActive(i)}
+          >
+            {label}
+          </ListOption>
+        ))}
+      </div>
+      <span className="text-note text-ink2">
+        Focus the list and press Up/Down to see the keyboard selection ring on the active row.
+      </span>
     </div>
   )
 }
@@ -182,7 +200,7 @@ export const forms: Group = {
       title: 'List option',
       covers: ['ListOption', 'useActiveRowInView'],
       kind: 'behaviour',
-      use: 'One row of a custom list (active by hover or keys, selected, muted); useActiveRowInView keeps the active row scrolled into view.',
+      use: 'One row of a custom list (active by hover or keys, with the selection ring when driven by keyboard, selected, muted); useActiveRowInView keeps the active row scrolled into view.',
       when: 'you build your own list box with its own keyboard handling.',
       example: Options,
     },

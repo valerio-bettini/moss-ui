@@ -738,9 +738,10 @@
    * category colour, echoing the category bar of cards.
    */
   .category-chip {
-    border-radius: 5px;
+    border: 1px solid var(--color-category-edge);
     border-left: 3.5px solid var(--color-category);
-    padding-left: 7px;
+    border-radius: 5px;
+    padding: 0 8px 0 7px;
     font-weight: 500;
   }
   /*

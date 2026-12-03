@@ -6,7 +6,9 @@ import { cx } from './cx.ts'
 import { CATEGORY_TINT, categoryStyle } from './category-color.ts'
 
 /** The font is set here, not inherited: a pill inside a serif title (a goal) reads like every other pill. */
-const CHIP = 'max-w-full whitespace-nowrap rounded-pill border font-sans text-xs font-normal'
+const CHIP_TEXT = 'max-w-full whitespace-nowrap font-sans text-xs'
+const CHIP_BASE = `${CHIP_TEXT} border font-normal`
+const CHIP = `${CHIP_BASE} rounded-pill`
 const ROOMY = 'px-2 leading-5'
 /** The small size: a pill in a row of pills (the people of a card). */
 const SMALL = 'px-1.5 leading-4'
@@ -36,7 +38,8 @@ export function Chip({
   categoryColor?: CategoryColor | null | undefined
 }) {
   const base = cx(
-    CHIP,
+    CHIP_BASE,
+    !person && 'rounded-pill',
     small ? SMALL : ROOMY,
     categoryColor ? CATEGORY_TINT : person ? PERSON_TINT : NEUTRAL,
   )
@@ -69,10 +72,24 @@ export function CategoryChip({
   color?: CategoryColor | null | undefined
   className?: string
 }) {
+  if (!color) {
+    return (
+      <Chip categoryColor={color} className={className}>
+        {name}
+      </Chip>
+    )
+  }
   return (
-    <Chip categoryColor={color} className={cx(color && 'category-chip', className)}>
+    <span
+      className={cx(
+        CHIP_TEXT,
+        'category-chip leading-5 bg-category-tint text-ink inline-block truncate',
+        className,
+      )}
+      style={categoryStyle(color)}
+    >
       {name}
-    </Chip>
+    </span>
   )
 }
 
@@ -123,7 +140,7 @@ export function PersonChip({
     )
   }
   return (
-    <span className={cx(CHIP, ROOMY, PERSON_TINT, 'inline-flex items-center gap-1 pr-1.5')}>
+    <span className={cx(CHIP_BASE, ROOMY, PERSON_TINT, 'inline-flex items-center gap-1 pr-1.5')}>
       <Icon name="owner" />
       <span className="truncate">{children}</span>
       <button

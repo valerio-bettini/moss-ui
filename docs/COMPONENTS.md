@@ -310,7 +310,7 @@ A choose-one list with a search box, arrow keys and type-ahead, one option that 
 
 *behaviour, no markup* · `ListOption`, `useActiveRowInView`
 
-One row of a custom list (active by hover or keys, selected, muted); useActiveRowInView keeps the active row scrolled into view.
+One row of a custom list (active by hover or keys, with the selection ring when driven by keyboard, selected, muted); useActiveRowInView keeps the active row scrolled into view.
 
 **Use it when** you build your own list box with its own keyboard handling.
 

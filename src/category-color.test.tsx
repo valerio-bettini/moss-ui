@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { CATEGORY_COLORS } from './theme/category-colors.ts'
 import { Card } from './Card.tsx'
-import { Chip, FilterChip, CategoryChip, SubCategoryChip } from './Chip.tsx'
+import { Chip, FilterChip, CategoryChip, PersonChip, SubCategoryChip } from './Chip.tsx'
 import { ColorSwatches } from './ColorSwatches.tsx'
 import { KeyHints } from './KeyHints.tsx'
 import { ListToolbar } from './ListToolbar.tsx'
@@ -42,6 +42,35 @@ describe('coloured Chip', () => {
 
   it('tints a Chip without an icon too', () => {
     expect(html(<Chip categoryColor="sky">x</Chip>)).toContain('bg-category-tint')
+  })
+
+  it('lets .category-chip win without conflicting border, radius, padding or weight utilities', () => {
+    const markup = html(<CategoryChip name="Team" color="plum" />)
+    const classes = (/class="([^"]+)"/.exec(markup)?.[1] ?? '').split(/\s+/)
+    expect(classes).toContain('category-chip')
+    expect(classes).not.toContain('rounded-pill')
+    expect(classes).not.toContain('border')
+    expect(classes).not.toContain('px-2')
+    expect(classes).not.toContain('font-normal')
+  })
+
+  it('gives PersonChip a full pill without a conflicting rounded-pill utility', () => {
+    const plain = (/class="([^"]+)"/.exec(html(<PersonChip>Ada R.</PersonChip>))?.[1] ?? '').split(
+      /\s+/,
+    )
+    const removable = (
+      /class="([^"]+)"/.exec(
+        html(
+          <PersonChip onRemove={() => {}} removeLabel="Remove">
+            Ada R.
+          </PersonChip>,
+        ),
+      )?.[1] ?? ''
+    ).split(/\s+/)
+    expect(plain).toContain('rounded-full')
+    expect(plain).not.toContain('rounded-pill')
+    expect(removable).toContain('rounded-full')
+    expect(removable).not.toContain('rounded-pill')
   })
 })
 

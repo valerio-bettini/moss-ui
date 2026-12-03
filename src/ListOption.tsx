@@ -30,7 +30,7 @@ export function ListOption(props: {
       className={cx(
         'flex cursor-pointer items-center gap-2 rounded-sm px-2.5 py-1.5 text-note text-ink',
         props.muted && 'text-ink2',
-        props.active && 'bg-sunken',
+        props.active && 'bg-sunken is-selected',
       )}
       onMouseDown={(event) => event.preventDefault()}
       onMouseMove={props.onHover}
