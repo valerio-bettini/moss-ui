@@ -4,6 +4,7 @@ import {
   ButtonRow,
   ModalHeader,
   ModalSection,
+  NoteSlip,
   Overlay,
   Paragraph,
   Popover,
@@ -61,6 +62,29 @@ function Pop() {
   )
 }
 
+function Slip() {
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null)
+  return (
+    <>
+      <Button
+        onClick={(event) => setAnchor((prev) => (prev ? null : event.currentTarget))}
+      >
+        Peek at a note slip
+      </Button>
+      <NoteSlip
+        anchor={anchor}
+        color="teal"
+        eyebrow="Defence"
+        title="Tight attack coverage"
+        onClose={() => setAnchor(null)}
+      >
+        Two players two metres under the hitter, ready to play the block rebound on the balls of
+        their feet.
+      </NoteSlip>
+    </>
+  )
+}
+
 function Toasts() {
   const [show, setShow] = useState<'info' | 'error' | null>(null)
   return (
@@ -109,6 +133,16 @@ export const layers: Group = {
       kind: 'common',
       use: 'A box anchored to an element, placed under it (or above when there is no room), closed by Esc or a click outside. placePopover only computes the position.',
       example: Pop,
+    },
+    {
+      id: 'note-slip',
+      title: 'Note slip',
+      covers: ['NoteSlip'],
+      kind: 'specific',
+      use: 'A riveted paper slip with ruled lines anchored to an element, for reading a short description or reference note in place; Esc or a click outside closes it.',
+      when: 'tapping a chip or compact item should reveal its full name and description without leaving the screen or opening a full modal.',
+      avoid: 'interactive forms or multi-action menus (use Overlay or Popover instead).',
+      example: Slip,
     },
     {
       id: 'toast',

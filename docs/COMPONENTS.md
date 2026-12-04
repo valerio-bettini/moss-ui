@@ -330,6 +330,16 @@ A dialog over a veil: a header with Close, sections under fading rules, a row of
 
 A box anchored to an element, placed under it (or above when there is no room), closed by Esc or a click outside. placePopover only computes the position.
 
+### Note slip
+
+*for one purpose* · `NoteSlip`
+
+A riveted paper slip with ruled lines anchored to an element, for reading a short description or reference note in place; Esc or a click outside closes it.
+
+**Use it when** tapping a chip or compact item should reveal its full name and description without leaving the screen or opening a full modal.
+
+**Not for** interactive forms or multi-action menus (use Overlay or Popover instead).
+
 ### Toast
 
 *for one purpose* · `Toast`

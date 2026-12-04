@@ -773,6 +773,112 @@
     outline: 2px solid var(--color-focus-ring);
     outline-offset: 2px;
   }
+  /*
+   * A note slip (`NoteSlip`): a warm paper popover pinned by a domed iron rivet (the same rivet as
+   * `HangingTag` and `Toast`), a category-coloured edge on the left, a double rule under the serif
+   * title, and fine ruled index-card lines across the body text.
+   */
+  .note-slip {
+    position: fixed;
+    z-index: 30;
+    width: 18.5rem;
+    max-width: calc(100vw - 16px);
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    background: linear-gradient(
+      180deg,
+      var(--color-raised),
+      color-mix(in srgb, var(--color-sunken) 45%, var(--color-raised))
+    );
+    box-shadow: var(--shadow-float);
+    color: var(--color-ink);
+    outline: none;
+    animation: note-slip-in var(--motion-duration-settle) var(--motion-spring);
+  }
+  .note-slip::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 0;
+    width: 3.5px;
+    border-radius: 0 2px 2px 0;
+    background: var(--category, var(--color-accent));
+  }
+  .note-slip-rivet {
+    position: absolute;
+    top: 10px;
+    right: 11px;
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle at 36% 30%,
+      var(--color-rivet-light) 0,
+      var(--color-rivet) 55%,
+      var(--color-rivet-dark) 100%
+    );
+    box-shadow:
+      0 1px 1px color-mix(in srgb, var(--color-ink) 38%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 18%, transparent);
+    pointer-events: none;
+  }
+  .note-slip-head {
+    padding: 12px 15px 8px 16px;
+    border-bottom: 1px solid var(--color-line-soft);
+    box-shadow:
+      0 2px 0 -1px var(--color-raised),
+      0 3px 0 -1px var(--color-line-soft);
+  }
+  .note-slip-eyebrow {
+    margin-bottom: 2px;
+    padding-right: 18px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-ink2);
+  }
+  .note-slip-title {
+    padding-right: 16px;
+    font-family: var(--font-serif);
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--color-ink);
+  }
+  .note-slip-ruled {
+    padding: 8px 15px 12px 16px;
+    background-image: repeating-linear-gradient(
+      180deg,
+      transparent 0 21px,
+      color-mix(in srgb, var(--color-line-soft) 62%, transparent) 21px 22px
+    );
+    background-position: 0 7px;
+  }
+  .note-slip-body {
+    max-height: 176px;
+    overflow-y: auto;
+    white-space: pre-line;
+    font-size: var(--text-note);
+    line-height: 22px;
+    color: var(--color-ink);
+  }
+  @keyframes note-slip-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .note-slip {
+      animation: none;
+    }
+  }
   .sr-only {
     position: absolute;
     width: 1px;
