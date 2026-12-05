@@ -5,6 +5,7 @@
  * value for every role (see the other files of this folder).
  */
 [data-theme="moss-clay"] {
+  color-scheme: light;
   /* Surfaces */
   --color-background: var(--palette-paper-200);
   --color-surface: var(--palette-paper-100);
@@ -61,6 +62,7 @@
   --color-optional-wash: color-mix(in srgb, var(--color-ink2) 8%, var(--color-surface));
   --color-selection-ring: var(--color-accent);
   --color-focus-ring: var(--palette-umber-900);
+  --color-shade: var(--palette-umber-900);
   /*
    * Depth, the mockup's elevation tokens by level (contact + near + ambient, one warm shadow
    * colour): `card` is level 1 (a row, a Board card, a pill), `raised` level 2 (a container: the

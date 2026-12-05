@@ -9,46 +9,82 @@
   --palette-paper-50: #fffefa;
   --palette-paper-100: #fffcf5;
   --palette-paper-200: #f7f1e6;
+  --palette-paper-250: #f2eadc;
   --palette-paper-300: #efe6d3;
   --palette-paper-400: #ebe0c8;
   --palette-paper-500: #e7dcc6;
   --palette-paper-600: #d2c5ac;
-  /* Umber: the dark browns of text. */
+  /* Peat: the warm dark neutrals of dark-theme surfaces and lines. */
+  --palette-peat-500: #453c31;
+  --palette-peat-600: #352e25;
+  --palette-peat-700: #2f2922;
+  --palette-peat-750: #2b251e;
+  --palette-peat-800: #211c17;
+  --palette-peat-900: #181511;
+  --palette-peat-950: #120f0c;
+  /* Umber: the warm browns of text and shade. */
+  --palette-umber-100: #cfc3b0;
+  --palette-umber-200: #b8ab96;
+  --palette-umber-250: #9e917d;
   --palette-umber-300: #756957;
   --palette-umber-400: #5a4e3e;
   --palette-umber-500: #54483a;
   --palette-umber-900: #1f1a14;
+  --palette-umber-950: #0a0806;
   /* Forest: a deep, slightly cool green. */
   --palette-forest-100: #d9eae3;
+  --palette-forest-200: #76c4ae;
   --palette-forest-300: #8fb0a3;
+  --palette-forest-400: #62b39c;
+  --palette-forest-600: #3d6155;
   --palette-forest-700: #2d5a4a;
   --palette-forest-800: #21463a;
+  --palette-forest-900: #1b312a;
+  --palette-forest-950: #111c18;
   /* Violet: a muted blue-violet (the tertiary of the design system), between the indigo and plum Streams. */
   --palette-violet-100: #e3dff2;
+  --palette-violet-300: #afa3e6;
   --palette-violet-600: #6a5cab;
   --palette-violet-800: #453a7a;
+  --palette-violet-900: #28233d;
   /* Iron: the dark warm metal of a rivet, from its lit side to its shade. */
+  --palette-iron-200: #a69984;
   --palette-iron-300: #8c7f6a;
+  --palette-iron-500: #5c4f3d;
   --palette-iron-600: #4a3f2f;
   --palette-iron-900: #2a2318;
   /* Clay: a warm earth red. */
   --palette-clay-100: #f1d6c4;
+  --palette-clay-200: #f5b899;
+  --palette-clay-400: #e09169;
   --palette-clay-500: #a5603e;
   --palette-clay-800: #743818;
+  --palette-clay-900: #3d261b;
   /* Red */
   --palette-red-100: #fad4d1;
+  --palette-red-200: #f7a3a1;
+  --palette-red-400: #f07c78;
   --palette-red-600: #c62828;
   --palette-red-800: #8f1414;
+  --palette-red-900: #3f1c1c;
   /* Amber */
   --palette-amber-100: #f6e2ae;
+  --palette-amber-200: #f2ca74;
+  --palette-amber-400: #e6b34d;
   --palette-amber-700: #8a5a00;
   --palette-amber-800: #6b4500;
+  --palette-amber-900: #3b2e14;
   /* Emerald */
   --palette-emerald-100: #cfe9dc;
+  --palette-emerald-200: #86e3a8;
+  --palette-emerald-400: #52d17e;
   --palette-emerald-600: #1a7a4c;
   --palette-emerald-800: #145232;
-  /* Channels (space-separated rgb) for shadows and the paper grain, which need an alpha. */
+  --palette-emerald-900: #183324;
+  /* Channels (space-separated rgb) for shadows, sheen and the paper grain, which need an alpha. */
   --palette-white-rgb: 255 255 255;
+  --palette-sheen-rgb: 255 245 225;
   --palette-shadow-rgb: 70 45 10;
+  --palette-dark-shadow-rgb: 5 3 1;
   --palette-grain-rgb: 90 60 20;
 }

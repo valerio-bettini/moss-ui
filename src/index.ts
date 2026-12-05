@@ -97,7 +97,15 @@ export { closeTopLayer, useEscapeLayer } from './layers.ts'
 export { type NavKey, isNavKey, moveIndex } from './list-nav.ts'
 export { type Placement, placePopover } from './place-popover.ts'
 export { extendTypeAhead, typeAheadIndex } from './list-nav.ts'
-export { DEFAULT_THEME, applyTheme } from './theme/theme.ts'
+export {
+  DARK_THEME,
+  DEFAULT_THEME,
+  THEMES,
+  type ThemeName,
+  applyTheme,
+  followSystemTheme,
+  systemTheme,
+} from './theme/theme.ts'
 export { CATEGORY_COLORS, type CategoryColor, isCategoryColor } from './theme/category-colors.ts'
 export { isPlainClick } from './links.ts'
 export { trackInputModality } from './input-modality.ts'

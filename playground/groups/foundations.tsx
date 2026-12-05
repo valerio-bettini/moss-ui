@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CATEGORY_COLORS, DEFAULT_THEME, Heading, Paragraph } from '../../src/index.ts'
+import { CATEGORY_COLORS, DARK_THEME, DEFAULT_THEME, Heading, Paragraph } from '../../src/index.ts'
 import roles from '../../src/theme/roles.css?raw'
 import type { Group } from '../registry.ts'
 
@@ -110,11 +110,19 @@ export const foundations: Group = {
     {
       id: 'theme',
       title: 'Theme',
-      covers: ['DEFAULT_THEME', 'applyTheme'],
+      covers: [
+        'THEMES',
+        'ThemeName',
+        'DEFAULT_THEME',
+        'DARK_THEME',
+        'applyTheme',
+        'systemTheme',
+        'followSystemTheme',
+      ],
       kind: 'foundation',
-      use: `One theme, ${DEFAULT_THEME} (Moss and clay: warm paper with grain, ink, moss green as the action colour, clay as warm emphasis, violet as the quiet third colour). A second theme is a second theme-<name>.css file with its own [data-theme] block; the guard test checks its contrast.`,
-      when: 'you start an app: write data-theme on the root of index.html (so the first paint is right) and call applyTheme to switch later.',
-      code: "import { applyTheme, DEFAULT_THEME } from 'moss-ui'\napplyTheme(DEFAULT_THEME)",
+      use: `Two built-in themes: ${DEFAULT_THEME} (warm paper with grain, umber ink, deep moss green, clay and violet) and ${DARK_THEME} (Warm Peat: dark warm paper, parchment ink and luminous moss). A third theme is another theme-<name>.css file with its own [data-theme] block; the guard test checks its contrast.`,
+      when: 'you start an app: write data-theme on the root of index.html (so the first paint is right), call followSystemTheme() to follow the OS preference, or call applyTheme to switch explicitly.',
+      code: "import { applyTheme, DARK_THEME, followSystemTheme } from 'moss-ui'\nconst stop = followSystemTheme()\n// or pick one explicitly:\napplyTheme(DARK_THEME)",
     },
     {
       id: 'roles',

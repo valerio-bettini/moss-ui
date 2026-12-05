@@ -1,6 +1,49 @@
-import { Card, Heading, Paragraph, Tag } from '../src/index.ts'
+import { useEffect, useState } from 'react'
+import {
+  Card,
+  DARK_THEME,
+  DEFAULT_THEME,
+  Heading,
+  Paragraph,
+  Tag,
+  applyTheme,
+  followSystemTheme,
+} from '../src/index.ts'
 import { groups } from './groups/index.ts'
 import type { Entry, Kind } from './registry.ts'
+
+type ThemeChoice = 'system' | 'light' | 'dark'
+
+const THEME_OPTIONS: readonly { value: ThemeChoice; label: string }[] = [
+  { value: 'system', label: 'System' },
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+]
+
+function ThemeSwitch() {
+  const [choice, setChoice] = useState<ThemeChoice>('system')
+
+  useEffect(() => {
+    if (choice === 'system') return followSystemTheme()
+    applyTheme(choice === 'dark' ? DARK_THEME : DEFAULT_THEME)
+  }, [choice])
+
+  return (
+    <div className="mb-5 flex flex-wrap gap-1.5" role="group" aria-label="Theme">
+      {THEME_OPTIONS.map((option) => (
+        <button
+          key={option.value}
+          type="button"
+          className="btn-small"
+          aria-pressed={choice === option.value}
+          onClick={() => setChoice(option.value)}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  )
+}
 
 const KIND_WORDS: Record<Kind, string> = {
   specific: 'for one purpose',
@@ -60,9 +103,10 @@ export function Page() {
         <Heading level={1} size="page" className="mb-1">
           moss-ui
         </Heading>
-        <Paragraph className="mb-4 text-note text-ink2">
+        <Paragraph className="mb-3 text-note text-ink2">
           Theme, motion and what each piece is for.
         </Paragraph>
+        <ThemeSwitch />
         <ul className="flex flex-col gap-1">
           {groups.map((group) => (
             <li key={group.id}>

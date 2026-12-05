@@ -23,7 +23,7 @@ export function Overlay(props: {
         type="button"
         tabIndex={-1}
         aria-label={props.closeLabel}
-        className="absolute inset-0 cursor-default bg-ink/30 backdrop-blur-xs"
+        className="absolute inset-0 cursor-default bg-shade/30 backdrop-blur-xs"
         onClick={props.onDismiss}
       />
       <Card

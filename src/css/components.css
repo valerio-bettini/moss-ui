@@ -134,7 +134,7 @@
     fill: var(--color-sunken);
   }
   .vignette-shadow {
-    fill: color-mix(in srgb, var(--color-ink) 8%, transparent);
+    fill: color-mix(in srgb, var(--color-shade) 8%, transparent);
     stroke: none;
   }
   /*
@@ -152,7 +152,7 @@
       var(--color-raised),
       color-mix(in srgb, var(--color-sunken) 55%, var(--color-raised))
     );
-    box-shadow: 0 4px 8px -3px color-mix(in srgb, var(--color-ink) 28%, transparent);
+    box-shadow: 0 4px 8px -3px color-mix(in srgb, var(--color-shade) 28%, transparent);
     transform-origin: 14px 14px;
     animation: tag-sway 8s ease-in-out infinite;
   }
@@ -175,8 +175,8 @@
       var(--color-rivet-dark) 100%
     );
     box-shadow:
-      0 1px 1px color-mix(in srgb, var(--color-ink) 35%, transparent),
-      inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 18%, transparent);
+      0 1px 1px color-mix(in srgb, var(--color-shade) 35%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, var(--color-shade) 18%, transparent);
   }
   @keyframes tag-sway {
     0%,
@@ -217,8 +217,8 @@
       var(--color-rivet) var(--monogram-ridge) calc(var(--monogram-ridge) * 2)
     );
     box-shadow:
-      0 1px 1px color-mix(in srgb, var(--color-ink) 10%, transparent),
-      0 2px 5px color-mix(in srgb, var(--color-ink) 7%, transparent);
+      0 1px 1px color-mix(in srgb, var(--color-shade) 10%, transparent),
+      0 2px 5px color-mix(in srgb, var(--color-shade) 7%, transparent);
     color: var(--color-ink);
     font-family: var(--font-serif);
     font-size: calc(var(--monogram-size) * 0.36);
@@ -235,7 +235,7 @@
     inset: calc(var(--monogram-size) * 0.1);
     border-radius: 9999px;
     background: var(--color-raised);
-    box-shadow: inset 0 1px 2px color-mix(in srgb, var(--color-ink) 35%, transparent);
+    box-shadow: inset 0 1px 2px color-mix(in srgb, var(--color-shade) 35%, transparent);
   }
   .monogram::after {
     content: attr(data-initials);
@@ -265,7 +265,7 @@
     height: 8px;
     border-radius: 9999px;
     background: var(--color-sunken);
-    box-shadow: inset 0 1px 2px color-mix(in srgb, var(--color-ink) 35%, transparent);
+    box-shadow: inset 0 1px 2px color-mix(in srgb, var(--color-shade) 35%, transparent);
   }
   .notebook-holes i:nth-child(1) {
     top: 22px;
@@ -292,7 +292,7 @@
       transparent 0 5px,
       color-mix(in srgb, var(--color-raised) 25%, transparent) 5px 6px
     );
-    box-shadow: 0 1px 2px color-mix(in srgb, var(--color-ink) 15%, transparent);
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shade) 15%, transparent);
     clip-path: polygon(
       0 0,
       100% 0,
@@ -491,15 +491,15 @@
     background-color: var(--category);
     background-image: linear-gradient(
       90deg,
-      color-mix(in srgb, var(--color-ink) 34%, transparent) 0,
+      color-mix(in srgb, var(--color-shade) 34%, transparent) 0,
       transparent 14%,
       color-mix(in srgb, var(--color-raised) 28%, transparent) 30%,
       transparent 50%,
-      color-mix(in srgb, var(--color-ink) 24%, transparent) 100%
+      color-mix(in srgb, var(--color-shade) 24%, transparent) 100%
     );
     box-shadow:
-      1px 1px 1.5px color-mix(in srgb, var(--color-ink) 35%, transparent),
-      inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 16%, transparent);
+      1px 1px 1.5px color-mix(in srgb, var(--color-shade) 35%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, var(--color-shade) 16%, transparent);
     pointer-events: none;
   }
   .book i {
@@ -509,7 +509,7 @@
     height: 3px;
     background: linear-gradient(
       color-mix(in srgb, var(--color-raised) 55%, transparent) 0 1px,
-      color-mix(in srgb, var(--color-ink) 34%, transparent) 2px 3px
+      color-mix(in srgb, var(--color-shade) 34%, transparent) 2px 3px
     );
   }
   .book i:first-child {
@@ -530,7 +530,7 @@
     font-weight: 700;
     line-height: 12px;
     text-align: center;
-    text-shadow: 0 1px 0 color-mix(in srgb, var(--color-ink) 28%, transparent);
+    text-shadow: 0 1px 0 color-mix(in srgb, var(--color-shade) 28%, transparent);
   }
   .category-edge::before {
     content: "";
@@ -759,7 +759,7 @@
       box-shadow var(--motion-duration) var(--motion-ease);
   }
   .sub-category-chip[data-coloured="true"] {
-    border-color: color-mix(in srgb, var(--category) 84%, var(--color-ink));
+    border-color: color-mix(in srgb, var(--category) 70%, var(--color-ink));
   }
   .sub-category-chip[data-selected="true"] {
     background: var(--color-sunken);
@@ -767,7 +767,7 @@
   }
   .sub-category-chip[data-coloured="true"][data-selected="true"] {
     background: color-mix(in srgb, var(--category) 16%, var(--color-surface));
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--category) 84%, var(--color-ink));
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--category) 70%, var(--color-ink));
   }
   .sub-category-chip:focus-visible {
     outline: 2px solid var(--color-focus-ring);
@@ -819,8 +819,8 @@
       var(--color-rivet-dark) 100%
     );
     box-shadow:
-      0 1px 1px color-mix(in srgb, var(--color-ink) 38%, transparent),
-      inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 18%, transparent);
+      0 1px 1px color-mix(in srgb, var(--color-shade) 38%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, var(--color-shade) 18%, transparent);
     pointer-events: none;
   }
   .note-slip-head {

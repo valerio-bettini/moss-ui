@@ -59,6 +59,7 @@
   --color-optional-wash: magenta;
   --color-selection-ring: magenta;
   --color-focus-ring: magenta;
+  --color-shade: magenta;
 }
 
 /*
@@ -129,5 +130,5 @@
   --color-category: var(--category);
   --color-category-tint: color-mix(in srgb, var(--category) 16%, var(--color-surface));
   --color-category-edge: color-mix(in srgb, var(--category) 38%, var(--color-line));
-  --color-category-stroke: color-mix(in srgb, var(--category) 84%, var(--color-ink));
+  --color-category-stroke: color-mix(in srgb, var(--category) 70%, var(--color-ink));
 }

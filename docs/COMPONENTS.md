@@ -20,15 +20,17 @@ The theme, the colours, the type, the shadows and the motion: what every compone
 
 ### Theme
 
-*foundation* · `DEFAULT_THEME`, `applyTheme`
+*foundation* · `THEMES`, `ThemeName`, `DEFAULT_THEME`, `DARK_THEME`, `applyTheme`, `systemTheme`, `followSystemTheme`
 
-One theme, moss-clay (Moss and clay: warm paper with grain, ink, moss green as the action colour, clay as warm emphasis, violet as the quiet third colour). A second theme is a second theme-<name>.css file with its own [data-theme] block; the guard test checks its contrast.
+Two built-in themes: moss-clay (warm paper with grain, umber ink, deep moss green, clay and violet) and moss-clay-dark (Warm Peat: dark warm paper, parchment ink and luminous moss). A third theme is another theme-<name>.css file with its own [data-theme] block; the guard test checks its contrast.
 
-**Use it when** you start an app: write data-theme on the root of index.html (so the first paint is right) and call applyTheme to switch later.
+**Use it when** you start an app: write data-theme on the root of index.html (so the first paint is right), call followSystemTheme() to follow the OS preference, or call applyTheme to switch explicitly.
 
 ```tsx
-import { applyTheme, DEFAULT_THEME } from 'moss-ui'
-applyTheme(DEFAULT_THEME)
+import { applyTheme, DARK_THEME, followSystemTheme } from 'moss-ui'
+const stop = followSystemTheme()
+// or pick one explicitly:
+applyTheme(DARK_THEME)
 ```
 
 ### Colour roles

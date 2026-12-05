@@ -1,0 +1,103 @@
+/*
+ * Theme "Moss and clay dark" (Warm Peat): the nocturnal twin of Moss and clay — warm peat paper,
+ * parchment ink, luminous forest accent, baked clay warm secondary, soft violet tertiary.
+ */
+[data-theme="moss-clay-dark"] {
+  color-scheme: dark;
+  /* Surfaces */
+  --color-background: var(--palette-peat-900);
+  --color-surface: var(--palette-peat-800);
+  --color-raised: var(--palette-peat-750);
+  --color-sunken: var(--palette-peat-950);
+  /* Lines */
+  --color-line: var(--palette-peat-500);
+  --color-line-soft: var(--palette-peat-600);
+  --color-optional-edge: var(--palette-forest-600);
+  /* Text */
+  --color-ink: var(--palette-paper-250);
+  --color-ink2: var(--palette-umber-200);
+  --color-past: var(--palette-umber-250);
+  /* Accent: luminous moss green, readable both as text on dark surfaces and behind dark on-accent */
+  --color-accent: var(--palette-forest-400);
+  --color-accent-hover: var(--palette-forest-200);
+  --color-accent-soft: var(--palette-forest-900);
+  --color-on-accent: var(--palette-forest-950);
+  /* Warm secondary: In progress and warm emphasis */
+  --color-warm: var(--palette-clay-400);
+  /* Tertiary: a soft violet for the day arc and calm third-kind markers */
+  --color-tertiary: var(--palette-violet-300);
+  --color-tertiary-soft: var(--palette-violet-900);
+  --color-tertiary-edge: color-mix(in srgb, var(--color-tertiary) 38%, var(--color-line));
+  /* Rivets (the toast strap and hanging tag): warm metal, lit at top left */
+  --color-rivet-light: var(--palette-iron-200);
+  --color-rivet: var(--palette-iron-500);
+  --color-rivet-dark: var(--palette-iron-900);
+  /* Signals: danger, warning, success */
+  --color-blocked: var(--palette-red-400);
+  --color-recheck: var(--palette-amber-400);
+  --color-done: var(--palette-emerald-400);
+  /* State pills: deep tinted fills with luminous ink, all above 4.5:1 */
+  --color-pill-todo: var(--palette-peat-700);
+  --color-pill-todo-ink: var(--palette-umber-100);
+  --color-pill-progress: var(--palette-clay-900);
+  --color-pill-progress-ink: var(--palette-clay-200);
+  --color-pill-monitor: var(--palette-amber-900);
+  --color-pill-monitor-ink: var(--palette-amber-200);
+  --color-pill-done: var(--palette-emerald-900);
+  --color-pill-done-ink: var(--palette-emerald-200);
+  --color-pill-blocked: var(--palette-red-900);
+  --color-pill-blocked-ink: var(--palette-red-200);
+  /* Marks: hosting wash, optional wash, selection/focus rings, and always-dark shade */
+  --color-host-wash: color-mix(in srgb, var(--color-warm) 14%, var(--color-surface));
+  --color-host-edge: color-mix(in srgb, var(--color-warm) 45%, var(--color-line-soft));
+  --color-optional-wash: color-mix(in srgb, var(--color-ink2) 8%, var(--color-surface));
+  --color-selection-ring: var(--color-accent);
+  --color-focus-ring: var(--palette-paper-250);
+  --color-shade: var(--palette-umber-950);
+  /*
+   * Depth on dark surfaces: a subtle warm top-edge sheen paired with deep warm shadows so each
+   * elevation step (card, raised, lift, float, sunken) reads cleanly without harsh glows.
+   */
+  --shadow-card:
+    0 1px 0 rgb(var(--palette-sheen-rgb) / 0.06) inset,
+    0 1px 2px rgb(var(--palette-dark-shadow-rgb) / 0.35),
+    0 4px 10px -3px rgb(var(--palette-dark-shadow-rgb) / 0.45),
+    0 12px 24px -12px rgb(var(--palette-dark-shadow-rgb) / 0.6);
+  --shadow-raised:
+    0 1px 0 rgb(var(--palette-sheen-rgb) / 0.08) inset,
+    0 1px 3px rgb(var(--palette-dark-shadow-rgb) / 0.42),
+    0 8px 16px -4px rgb(var(--palette-dark-shadow-rgb) / 0.52),
+    0 24px 40px -18px rgb(var(--palette-dark-shadow-rgb) / 0.72);
+  --shadow-lift:
+    0 1px 0 rgb(var(--palette-sheen-rgb) / 0.1) inset,
+    0 2px 4px rgb(var(--palette-dark-shadow-rgb) / 0.48),
+    0 12px 22px -6px rgb(var(--palette-dark-shadow-rgb) / 0.6),
+    0 30px 50px -20px rgb(var(--palette-dark-shadow-rgb) / 0.8);
+  --shadow-sunken:
+    inset 0 2px 6px rgb(var(--palette-dark-shadow-rgb) / 0.55),
+    inset 0 0 0 1px rgb(var(--palette-dark-shadow-rgb) / 0.28);
+  --shadow-footer: 0 -8px 18px -10px rgb(var(--palette-dark-shadow-rgb) / 0.65);
+  --shadow-float:
+    0 1px 0 rgb(var(--palette-sheen-rgb) / 0.08) inset,
+    0 6px 14px rgb(var(--palette-dark-shadow-rgb) / 0.52),
+    0 24px 48px -12px rgb(var(--palette-dark-shadow-rgb) / 0.82);
+  --shadow-accent: 0 2px 8px -1px color-mix(in srgb, var(--color-accent) 35%, transparent);
+  --shadow-key: 0 1px 0 var(--color-line-soft);
+  --shadow-tile:
+    0 1px 0 rgb(var(--palette-sheen-rgb) / 0.08) inset,
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 28%, transparent),
+    0 4px 10px -4px color-mix(in srgb, var(--color-accent) 35%, transparent);
+  --shadow-done: 0 2px 6px -1px color-mix(in srgb, var(--color-done) 40%, transparent);
+  --shadow-now:
+    inset 5px 0 0 var(--color-accent),
+    0 1px 0 rgb(var(--palette-sheen-rgb) / 0.07) inset,
+    0 2px 6px rgb(var(--palette-dark-shadow-rgb) / 0.45),
+    0 6px 14px -4px color-mix(in srgb, var(--color-accent) 32%, transparent),
+    0 12px 18px -10px rgb(var(--palette-dark-shadow-rgb) / 0.65);
+  /* A rule under a section title: the line colour, fading out to the right */
+  --divider: linear-gradient(90deg, var(--color-line) 0, var(--color-line-soft) 55%, transparent);
+  /* Subtle warm paper grain on the dark background */
+  --paper-grain:
+    radial-gradient(rgb(var(--palette-sheen-rgb) / 0.032) 0.7px, transparent 0.8px),
+    radial-gradient(rgb(var(--palette-sheen-rgb) / 0.018) 0.7px, transparent 0.8px);
+}

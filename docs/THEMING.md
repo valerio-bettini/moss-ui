@@ -9,7 +9,7 @@ write a colour: they use **roles**, and a theme file gives every role a value.
 |---|---|---|
 | 1. Palette | `src/theme/palette.css` | Raw colours named by hue and step (`--palette-forest-700`, `--palette-paper-200`), no meaning. Steps run from light (50) to dark (900). |
 | 2. Roles | `src/theme/roles.css` | The names components use (`bg-accent`, `text-ink`, `shadow-card`). Each role is registered with a loud placeholder (magenta, no shadow): the value comes from a theme file. |
-| 3. Theme | `src/theme/theme-moss-clay.css` | `[data-theme="moss-clay"] { … }`: binds each role to the palette. |
+| 3. Theme | `src/theme/theme-moss-clay.css`, `src/theme/theme-moss-clay-dark.css` | `[data-theme="…"] { … }`: binds each role to the palette (`moss-clay` light and `moss-clay-dark` Warm Peat). |
 
 Category colours (`src/theme/category-colors.css`) are written in hex and are shared by every theme.
 `src/css/tokens.css` holds the non-colour tokens (type scale, radii, measures of the shell, motion).
@@ -28,7 +28,7 @@ One colour, one meaning.
 | `background`, `surface`, `raised`, `sunken` | Surfaces, from the page to a well | page, card, container, inset |
 | `line`, `line-soft`, `optional-edge` | Hairlines | |
 | `pill-<state>`, `pill-<state>-ink` | A soft fill and its ink for five states (todo, progress, monitor, done, blocked) | |
-| `host-wash/edge`, `optional-wash`, `selection-ring`, `focus-ring` | Marks and rings | |
+| `host-wash/edge`, `optional-wash`, `selection-ring`, `focus-ring`, `shade` | Marks, rings, and always-dark shadow/backdrop tint | |
 | `shadow-*` | Depth in steps: card, raised, lift, float, sunken, key, footer, now, tile, done | |
 | `category`, `category-tint`, `category-edge` | A component sets `--category` to one of the ten category colours; the tint and the edge follow | `<Card categoryColor="teal">` |
 
@@ -47,7 +47,7 @@ do not trust. The accent is kept clearly apart from each of them (the guard meas
 3. Give **every** role a value, from the palette (add palette steps in `palette.css` if you need new hues). Write no colour value in the theme file; values are `var(--palette-…)` or a `color-mix` of roles.
 4. Import it once from `src/ui.css`: `@import "./theme/theme-<name>.css";`.
 5. Run `npm run check`. The guard (`src/theme/theme-guard.test.ts`) reads every `theme-*.css` by itself and fails if a role is missing or extra, if a colour is written outright, if text and pills fall under 4.5:1 contrast, or if the accent gets too close to a category colour.
-6. Use it: `applyTheme('<name>')`, and write `data-theme="<name>"` on `<html>` in `index.html` so the first paint is right.
+6. Use it: `applyTheme('<name>')` to pick explicitly, `systemTheme()` / `followSystemTheme()` to follow `prefers-color-scheme`, and write `data-theme="<name>"` on `<html>` in `index.html` so the first paint is right.
 
 A new **role** is added in `roles.css` and needs a value in every theme file (the guard fails
 otherwise).
