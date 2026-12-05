@@ -721,7 +721,7 @@
   .confirm-bar {
     position: absolute;
     inset: 0;
-    background: var(--color-sunken);
+    background: color-mix(in srgb, var(--color-accent) 22%, transparent);
     transform-origin: left;
     animation: confirm-drain var(--confirm-duration) linear forwards;
   }
