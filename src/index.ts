@@ -58,6 +58,8 @@ export {
   NavBar,
   NavDivider,
   NavItem,
+  NavMenu,
+  type NavMenuItem,
   PageMain,
   type PageWidth,
 } from './Layout.tsx'

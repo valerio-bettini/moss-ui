@@ -1,6 +1,6 @@
 {
   "name": "moss-ui",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "The Moss and clay look as a package: the theme, fonts, tokens, components, motion and the small delights. Source only: the app compiles it with Vite and Tailwind 4.",
   "private": true,
   "license": "MIT",

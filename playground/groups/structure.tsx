@@ -1,4 +1,4 @@
-import { Calendar, Inbox, Settings, Target } from 'lucide-react'
+import { Calendar, Inbox, Library, Settings, Target } from 'lucide-react'
 import { useState } from 'react'
 import {
   AppShell,
@@ -9,6 +9,7 @@ import {
   NavBar,
   NavDivider,
   NavItem,
+  NavMenu,
   PageMain,
   Paragraph,
   RAIL_SURFACE,
@@ -62,6 +63,14 @@ function Frame() {
             >
               Three
             </NavItem>
+            <NavMenu
+              label="Library"
+              icon={Library}
+              items={[
+                { href: '#d', icon: Target, label: 'Four', active: page === 'd', onNavigate: () => setPage('d') },
+                { href: '#e', icon: Inbox, label: 'Five', active: page === 'e', onNavigate: () => setPage('e') },
+              ]}
+            />
           </NavBar>
         </Header>
         <PageMain width={'reading' satisfies PageWidth}>
@@ -213,12 +222,14 @@ export const structure: Group = {
         'NavBar',
         'NavDivider',
         'NavItem',
+        'NavMenu',
+        'NavMenuItem',
         'Footer',
         'FooterLink',
         'turnLogo',
       ],
       kind: 'common',
-      use: 'AppShell stacks header, main and footer. The header has the logo wheel (turnLogo() turns it an eighth), the nav items (icon, active pill, key hint, count) and any control. PageMain gives a column of width page, reading, board or fill.',
+      use: 'AppShell stacks header, main and footer. The header has the logo wheel (turnLogo() turns it an eighth), the nav items (icon, active pill, key hint, count) and any control. NavMenu groups several pages behind one item: it opens a list and, while one of its pages is open, shows the name of that page. PageMain gives a column of width page, reading, board or fill.',
       typical: 'every page; the wheel turns when something is captured',
       example: Frame,
     },

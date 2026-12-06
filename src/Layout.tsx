@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { type KeyboardEvent, type ReactNode, useRef, useState } from 'react'
 import { CountBadge } from './CountBadge.tsx'
 import { KeyHint } from './Chip.tsx'
 import { Icon, type IconSource } from './Icon.tsx'
@@ -6,6 +6,7 @@ import { cx } from './cx.ts'
 import { useLogoSteps } from './logo-turn.ts'
 import { Odometer } from './Odometer.tsx'
 import { isPlainClick } from './links.ts'
+import { Popover } from './Popover.tsx'
 
 /** Page frame: header, main, footer stacked to the full height. */
 export function AppShell({ children }: { children: ReactNode }) {
@@ -137,6 +138,96 @@ export function NavItem(props: {
         <small className="text-nav-hint font-normal text-past max-lg:hidden">{props.hint}</small>
       )}
     </a>
+  )
+}
+
+/** One page of a `NavMenu`. */
+export type NavMenuItem = {
+  href: string
+  icon: IconSource
+  label: string
+  active: boolean
+  onNavigate: () => void
+}
+
+/**
+ * A group of pages behind one navigation item: a pill that opens a small list under it. It looks
+ * like a `NavItem` and, while one of its pages is open, it lights up with that page's icon and
+ * name, so the header always says where you are; otherwise it shows its own `label` and `icon`.
+ * The list closes with Esc, a click outside or a choice; the arrows move between the pages.
+ */
+export function NavMenu(props: {
+  label: string
+  icon: IconSource
+  items: readonly NavMenuItem[]
+  testId?: string
+}) {
+  const [open, setOpen] = useState(false)
+  const anchor = useRef<HTMLButtonElement>(null)
+  const current = props.items.find((item) => item.active)
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const step = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0
+    if (!step) return
+    event.preventDefault()
+    const rows = [...event.currentTarget.querySelectorAll<HTMLElement>('[role="menuitem"]')]
+    const at = rows.indexOf(document.activeElement as HTMLElement)
+    rows[(at + step + rows.length) % rows.length]?.focus()
+  }
+
+  return (
+    <>
+      <button
+        ref={anchor}
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        data-testid={props.testId}
+        className={cx(
+          'flex items-center gap-2 whitespace-nowrap rounded-pill px-2.5 py-1.5 text-nav font-semibold transition-colors lg:px-3.5',
+          current
+            ? 'border border-line-soft bg-raised text-ink shadow-card'
+            : 'border border-transparent text-ink2 hover:bg-sunken/60 hover:text-ink',
+        )}
+        onClick={() => setOpen((value) => !value)}
+      >
+        <Icon name={current?.icon ?? props.icon} tone={current ? 'accent' : 'muted'} />
+        {current?.label ?? props.label}
+        <Icon name="expand" tone="muted" />
+      </button>
+      {open && (
+        <Popover
+          anchor={anchor}
+          role="menu"
+          aria-label={props.label}
+          focus='[role="menuitem"]'
+          onClose={() => setOpen(false)}
+          onKeyDown={onKeyDown}
+        >
+          {props.items.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              role="menuitem"
+              aria-current={item.active ? 'page' : undefined}
+              className={cx(
+                'flex items-center gap-2 rounded-sm px-2.5 py-1.5 text-note text-ink outline-none hover:bg-sunken focus-visible:bg-sunken',
+                item.active && 'bg-sunken font-semibold',
+              )}
+              onClick={(event) => {
+                if (!isPlainClick(event)) return
+                event.preventDefault()
+                setOpen(false)
+                item.onNavigate()
+              }}
+            >
+              <Icon name={item.icon} tone={item.active ? 'accent' : 'muted'} />
+              {item.label}
+            </a>
+          ))}
+        </Popover>
+      )}
+    </>
   )
 }
 

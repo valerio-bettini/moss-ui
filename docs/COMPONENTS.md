@@ -366,9 +366,9 @@ The frame of an app: header with a logo that turns, navigation, a centred column
 
 ### App shell, header, navigation, footer
 
-*common piece* · `AppShell`, `PageMain`, `PageWidth`, `Header`, `NavBar`, `NavDivider`, `NavItem`, `Footer`, `FooterLink`, `turnLogo`
+*common piece* · `AppShell`, `PageMain`, `PageWidth`, `Header`, `NavBar`, `NavDivider`, `NavItem`, `NavMenu`, `NavMenuItem`, `Footer`, `FooterLink`, `turnLogo`
 
-AppShell stacks header, main and footer. The header has the logo wheel (turnLogo() turns it an eighth), the nav items (icon, active pill, key hint, count) and any control. PageMain gives a column of width page, reading, board or fill.
+AppShell stacks header, main and footer. The header has the logo wheel (turnLogo() turns it an eighth), the nav items (icon, active pill, key hint, count) and any control. NavMenu groups several pages behind one item: it opens a list and, while one of its pages is open, shows the name of that page. PageMain gives a column of width page, reading, board or fill.
 
 **Typical use:** every page; the wheel turns when something is captured (an example, not a rule).
 
