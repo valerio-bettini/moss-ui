@@ -17,6 +17,7 @@ import {
   RailColumns,
   SectionNav,
   SideColumns,
+  ResizeHandle,
   Stepper,
   TimelineItem,
   Timeline,
@@ -138,6 +139,29 @@ function Navs() {
         current={step}
         hint="A quiet hint line"
         onSelect={setStep}
+      />
+    </div>
+  )
+}
+
+/** A block whose height is its duration: the bar at its foot is dragged to lengthen or shorten it. */
+function Resizable() {
+  const [minutes, setMinutes] = useState(30)
+  const [live, setLive] = useState<number | null>(null)
+  const size = live ?? minutes
+  return (
+    <div className="flex w-72 flex-col rounded-lg border border-line bg-surface shadow-card" style={{ minHeight: size * 4 }}>
+      <div className="p-3 font-semibold">{`${Math.round(size / 5) * 5} min`}</div>
+      <ResizeHandle
+        className="mt-auto rounded-b-lg"
+        label="Drag to change the duration"
+        value={minutes}
+        min={5}
+        max={90}
+        step={5}
+        pxPerUnit={4}
+        onDrag={setLive}
+        onChange={setMinutes}
       />
     </div>
   )
@@ -277,6 +301,18 @@ export const structure: Group = {
       typical:
         'The meetings of a day: the time as lead, a quiet small dot once one is over, a pulsing one for the next.',
       example: Steps,
+    },
+    {
+      id: 'resize-handle',
+      title: 'Resize handle',
+      covers: ['ResizeHandle'],
+      kind: 'specific',
+      use: 'The bar at the bottom edge of a block whose height is its size, such as a duration on a timeline: dragged down it lengthens the block, up it shortens it, in steps; the arrow keys do the same. While it is dragged it reports the size now so the block follows the pointer, and on release it gives the size on the step.',
+      when: 'A block on a time axis whose length the person sets by hand. Set the block\'s own height from the value (`pxPerUnit` pixels a unit) and from `onDrag` while dragging; keep the value in the app.',
+      avoid:
+        'A size that is typed or picked from a list (use a field), or a block that is resized from a corner or sideways: it only moves up and down.',
+      typical: 'The length of an exercise in a training plan, in steps of five minutes.',
+      example: Resizable,
     },
   ],
 }
