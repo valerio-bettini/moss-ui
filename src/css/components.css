@@ -469,17 +469,17 @@
     position: relative;
   }
   /*
-   * The bar is painted as the card's own background, under a transparent left border, so it is
-   * clipped by the card's rounded corners and the selection ring wraps it with no seam. (A separate
-   * narrow element would shrink its corner radius to its own width and stick out at the corners.)
+   * The bar is an inner shadow on a layer that copies the card's corners (`border-radius: inherit`),
+   * so it follows the curve of the card and fades out at the corners, with no seam under the
+   * selection ring. It paints nothing but the strip and never takes a click.
    */
-  .category-bar {
-    border-left-color: transparent;
-    background-image: linear-gradient(var(--category), var(--category));
-    background-repeat: no-repeat;
-    background-position: left top;
-    background-origin: border-box;
-    background-size: calc(var(--category-edge-size) + 1px) 100%;
+  .category-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset calc(var(--category-edge-size) + 2px) 0 0 0 var(--category);
+    pointer-events: none;
   }
   .book {
     position: absolute;
