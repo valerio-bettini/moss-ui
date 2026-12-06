@@ -32,6 +32,7 @@ import {
   Link,
   Lightbulb,
   Link2,
+  MapPin,
   NotebookPen,
   Pencil,
   Play,
@@ -106,6 +107,8 @@ const ICONS = {
   help: CircleHelp,
   // Meetings and calendar
   calendar: Calendar,
+  /** A place: the venue of a match or a meeting, usually a link to a map. */
+  place: MapPin,
   /** A meeting that comes back (a series). */
   repeat: Repeat,
   notebook: NotebookPen,
