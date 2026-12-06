@@ -392,6 +392,18 @@ Sections of one page as side links or tabs; a row of steps with the current one 
 
 **Typical use:** Settings sections; Week start steps (an example, not a rule).
 
+### Timeline: axis, rows and dots
+
+*for one purpose* · `Timeline`, `TimelineItem`, `TimelineDot`, `TimelineConfig`, `DotConfig`, `AxisConfig`
+
+A vertical list of things in order on one axis: a dot for each row, the axis running through them and ending in a flat bar. Rows can be any height and hold anything; the axis and the dots share their measures, so a bigger dot or a taller row stays on the axis. What it looks like is said once, in `config` when the timeline is created: the kinds of dot rows can pick by name (solid or hollow, with or without an icon, three tones, three sizes, flat or in relief, pulsing), and whether the axis tells what is behind us (full) from what is ahead (light or dashed).
+
+**Use it when** Things that happen one after another and are read top to bottom: a day, a history, steps. Put the kinds of dot in `config.dots` and let each row say `dot="over"`; mark finished rows `over` for the progress axis; give `config.lead` a width for a time or date before the dots; put your own look (border, background) on the item.
+
+**Not for** A list with no order or no time, or a checklist: a hollow dot reads as a checkbox, so do not use it for a thing that is done. The dot carries no colour of a category.
+
+**Typical use:** The meetings of a day: the time as lead, a quiet small dot once one is over, a pulsing one for the next. (an example, not a rule).
+
 ## Materials and delights
 
 The physical details: paper, tape, a thread, a book, a number that rolls, a slip that flies. Each one is rare or small on purpose, and calm. Under reduced motion they just change.

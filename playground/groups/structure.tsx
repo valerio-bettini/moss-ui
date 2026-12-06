@@ -16,6 +16,10 @@ import {
   SectionNav,
   SideColumns,
   Stepper,
+  TimelineItem,
+  Timeline,
+  type DotConfig,
+  type TimelineConfig,
   type PageWidth,
   turnLogo,
 } from '../../src/index.ts'
@@ -129,6 +133,68 @@ function Navs() {
   )
 }
 
+/** What a timeline looks like is said once, when it is created: the kinds of dot and the axis. */
+const DAY: TimelineConfig = {
+  lead: '4rem',
+  axis: { mode: 'progress', ahead: 'dashed' },
+  dots: {
+    default: { relief: true },
+    over: { tone: 'quiet', size: 'sm' },
+    next: { pulse: true },
+    done: { icon: 'done' },
+    planned: { variant: 'hollow' },
+  },
+}
+
+function Steps() {
+  const rows: {
+    time: string
+    text: string
+    dot?: string | DotConfig
+    over?: boolean
+    note?: string
+  }[] = [
+    { time: '9:00', text: 'Over: a quiet small dot', dot: 'over', over: true },
+    {
+      time: '10:00',
+      text: 'Over, with an icon',
+      dot: 'done',
+      over: true,
+      note: 'A taller row: any height, any content.',
+    },
+    { time: '11:00', text: 'Next: the dot pulses', dot: 'next' },
+    { time: '12:00', text: 'Ahead: the axis turns dashed' },
+    { time: '13:00', text: 'A hollow dot', dot: 'planned' },
+    {
+      time: '14:00',
+      text: 'Described on the spot',
+      dot: { icon: 'calendar', tone: 'accent', variant: 'hollow' },
+    },
+  ]
+  return (
+    <div className="flex flex-wrap gap-8">
+      <Timeline config={DAY} className="w-80">
+        {rows.map((row) => (
+          <TimelineItem
+            key={row.time}
+            dot={row.dot}
+            over={row.over}
+            lead={<span className="font-semibold">{row.time}</span>}
+            className="rounded-lg border-line-soft bg-raised"
+          >
+            {row.text}
+            {row.note && <span className="text-xs text-ink2">{row.note}</span>}
+          </TimelineItem>
+        ))}
+      </Timeline>
+      <Timeline className="w-64">
+        <TimelineItem>No config: a plain axis, flat dots</TimelineItem>
+        <TimelineItem dot={{ variant: 'hollow' }}>Just dots and text</TimelineItem>
+      </Timeline>
+    </div>
+  )
+}
+
 export const structure: Group = {
   id: 'structure',
   title: 'Page structure and navigation',
@@ -179,6 +245,26 @@ export const structure: Group = {
       use: 'Sections of one page as side links or tabs; a row of steps with the current one marked, any can be clicked.',
       typical: 'Settings sections; Week start steps',
       example: Navs,
+    },
+    {
+      id: 'timeline',
+      title: 'Timeline: axis, rows and dots',
+      covers: [
+        'Timeline',
+        'TimelineItem',
+        'TimelineDot',
+        'TimelineConfig',
+        'DotConfig',
+        'AxisConfig',
+      ],
+      kind: 'specific',
+      use: 'A vertical list of things in order on one axis: a dot for each row, the axis running through them and ending in a flat bar. Rows can be any height and hold anything; the axis and the dots share their measures, so a bigger dot or a taller row stays on the axis. What it looks like is said once, in `config` when the timeline is created: the kinds of dot rows can pick by name (solid or hollow, with or without an icon, three tones, three sizes, flat or in relief, pulsing), and whether the axis tells what is behind us (full) from what is ahead (light or dashed).',
+      when: 'Things that happen one after another and are read top to bottom: a day, a history, steps. Put the kinds of dot in `config.dots` and let each row say `dot="over"`; mark finished rows `over` for the progress axis; give `config.lead` a width for a time or date before the dots; put your own look (border, background) on the item.',
+      avoid:
+        'A list with no order or no time, or a checklist: a hollow dot reads as a checkbox, so do not use it for a thing that is done. The dot carries no colour of a category.',
+      typical:
+        'The meetings of a day: the time as lead, a quiet small dot once one is over, a pulsing one for the next.',
+      example: Steps,
     },
   ],
 }

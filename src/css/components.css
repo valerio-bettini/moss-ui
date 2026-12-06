@@ -890,4 +890,223 @@
     white-space: nowrap;
     border: 0;
   }
+  /*
+   * The vertical timeline (`Timeline`, `TimelineItem`, `TimelineDot`): ONE axis runs over the rows
+   * (above their backgrounds and borders, below the dots and every control; it takes no clicks) and
+   * ends after the last row in a short flat bar, the perch the rows are screwed on. The axis and the
+   * dots share the same measures, all tokens on `.timeline` (an app may override them): the item is a
+   * grid of [lead] [marker] [body] [trail], and the axis stands on the middle of the marker column,
+   * `--timeline-axis-x`, worked out from those same tokens. The dot is centred in that column at any
+   * size, so a bigger dot or a taller row never takes it off the axis. Layers (inside the timeline's
+   * own stacking context): rows, axis 1, dots 2.
+   */
+  .timeline {
+    --timeline-axis: color-mix(in srgb, var(--color-ink2) 45%, var(--color-line));
+    --timeline-lead: 0px;
+    --timeline-lead-track: 0px;
+    --timeline-marker: 16px;
+    --timeline-pad-x: 7px;
+    --timeline-pad-y: 9px;
+    --timeline-edge: 1px;
+    --timeline-col-gap: 10px;
+    --timeline-row-gap: 4px;
+    --timeline-dot-center: 10px;
+    --timeline-dot-gap: 0px;
+    --timeline-axis-top: calc(
+      var(--timeline-edge) +
+      var(--timeline-pad-y) +
+      var(--timeline-dot-center)
+    );
+    --timeline-split: 0px;
+    --timeline-axis-x: calc(
+      var(--timeline-edge) +
+      var(--timeline-pad-x) +
+      var(--timeline-lead-track) +
+      var(--timeline-marker) /
+      2
+    );
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: var(--timeline-row-gap);
+    padding-bottom: 9px;
+    margin: 0;
+    padding-inline: 0;
+    list-style: none;
+  }
+  /* With a lead column, the track is its width plus the gap to the dots. */
+  .timeline-led {
+    --timeline-lead-track: calc(var(--timeline-lead) + var(--timeline-col-gap));
+  }
+  .timeline::before,
+  .timeline::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--timeline-axis);
+  }
+  /* The axis starts at the middle of the first dot. */
+  .timeline::before {
+    left: calc(var(--timeline-axis-x) - 1px);
+    top: var(--timeline-axis-top);
+    bottom: 0;
+    width: 2px;
+  }
+  /*
+   * Progress mode (set in the config): the line is full as far as `--timeline-split` (the first row
+   * that is not over, measured by `useAxisSplit`) and lighter or dashed beyond it. The top layer is
+   * the full part, cut at the split; the one under it is the part ahead.
+   */
+  .timeline-progress {
+    --timeline-axis-ahead: color-mix(in srgb, var(--timeline-axis) 40%, transparent);
+  }
+  .timeline-progress::before {
+    background-color: transparent;
+    background-image:
+      linear-gradient(var(--timeline-axis), var(--timeline-axis)),
+      linear-gradient(var(--timeline-axis-ahead), var(--timeline-axis-ahead));
+    background-repeat: no-repeat;
+    background-size:
+      100% max(0px, calc(var(--timeline-split) - var(--timeline-axis-top))),
+      100% 100%;
+  }
+  .timeline-ahead-dashed::before {
+    background-image:
+      linear-gradient(var(--timeline-axis), var(--timeline-axis)),
+      repeating-linear-gradient(to bottom, var(--timeline-axis) 0 5px, transparent 5px 9px);
+  }
+  /* The perch: 26px wide and 3px tall, centred on the axis, a few pixels under the last row. */
+  .timeline::after {
+    left: calc(var(--timeline-axis-x) - 13px);
+    bottom: 0;
+    width: 26px;
+    height: 3px;
+    border-radius: 9999px;
+  }
+  .timeline:empty::before,
+  .timeline:empty::after {
+    display: none;
+  }
+  .timeline-item {
+    --timeline-ring: var(--color-raised);
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--timeline-lead-track) var(--timeline-marker) minmax(0, 1fr) auto;
+    align-items: start;
+    padding: var(--timeline-pad-y) var(--timeline-pad-x);
+    border: var(--timeline-edge) solid transparent;
+  }
+  .timeline-lead {
+    grid-column: 1;
+    margin-right: var(--timeline-col-gap);
+    min-width: 0;
+  }
+  .timeline:not(.timeline-led) .timeline-lead {
+    display: none;
+  }
+  .timeline-marker {
+    grid-column: 2;
+    display: flex;
+    justify-content: center;
+  }
+  /* The body stretches to the row's height, so its last line can sit at the bottom (`mt-auto`). */
+  .timeline-body {
+    grid-column: 3;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin-left: var(--timeline-col-gap);
+  }
+  .timeline-trail {
+    grid-column: 4;
+    margin-left: var(--timeline-col-gap);
+  }
+  /*
+   * The dot: a round mark centred on the axis, which touches it. An app that wants a gap sets
+   * `--timeline-dot-gap`: a ring of `--timeline-ring` (the row's background) then cuts the axis off.
+   * The dot's middle is always `--timeline-dot-center` under the top of the row's content, whatever
+   * the size. Filled or hollow (the ring's colour inside); an icon goes inside either.
+   */
+  .timeline-dot {
+    --timeline-dot-size: 12px;
+    --timeline-dot-color: var(--color-ink2);
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: var(--timeline-dot-size);
+    height: var(--timeline-dot-size);
+    margin-top: calc(var(--timeline-dot-center) - var(--timeline-dot-size) / 2);
+    border-radius: 9999px;
+    background: var(--timeline-dot-color);
+    box-shadow: 0 0 0 var(--timeline-dot-gap) var(--timeline-ring);
+    color: var(--timeline-ring);
+  }
+  .timeline-dot-sm {
+    --timeline-dot-size: 8px;
+  }
+  .timeline-dot-lg {
+    --timeline-dot-size: 20px;
+  }
+  .timeline-dot-quiet {
+    --timeline-dot-color: var(--color-line);
+  }
+  .timeline-dot-accent {
+    --timeline-dot-color: var(--color-accent);
+  }
+  .timeline-dot-hollow {
+    background: var(--timeline-ring);
+    box-shadow:
+      inset 0 0 0 2px var(--timeline-dot-color),
+      0 0 0 var(--timeline-dot-gap) var(--timeline-ring);
+    color: var(--timeline-dot-color);
+  }
+  /* Relief (config `relief`): a domed rivet, lit at the upper left, with a soft shadow under it. Not on the small dot. */
+  .timeline-dot-relief:not(.timeline-dot-sm) {
+    background: radial-gradient(
+      circle at 35% 30%,
+      color-mix(in srgb, var(--timeline-dot-color) 45%, var(--color-rivet-light)) 0,
+      var(--timeline-dot-color) 60%,
+      color-mix(in srgb, var(--timeline-dot-color) 75%, var(--color-rivet-dark)) 100%
+    );
+    box-shadow:
+      0 1px 1px color-mix(in srgb, var(--color-ink) 35%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 18%, transparent),
+      0 0 0 var(--timeline-dot-gap) var(--timeline-ring);
+  }
+  .timeline-dot-relief.timeline-dot-hollow:not(.timeline-dot-sm) {
+    background: var(--timeline-ring);
+    box-shadow:
+      inset 0 0 0 2px var(--timeline-dot-color),
+      0 1px 2px color-mix(in srgb, var(--color-ink) 30%, transparent),
+      0 0 0 var(--timeline-dot-gap) var(--timeline-ring);
+  }
+  .timeline-dot .icon {
+    width: 12px;
+    height: 12px;
+  }
+  /* A soft ring that breathes (static under reduced motion). */
+  .timeline-dot-pulse::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 9999px;
+    background: var(--color-accent);
+    opacity: 0.35;
+    animation: dot-pulse 2.4s var(--motion-ease) infinite;
+  }
+  @keyframes dot-pulse {
+    0% {
+      transform: scale(0.8);
+      opacity: 0.45;
+    }
+    100% {
+      transform: scale(2.2);
+      opacity: 0;
+    }
+  }
 }
