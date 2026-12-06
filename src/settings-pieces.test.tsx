@@ -1,3 +1,4 @@
+import { Clock, User } from 'lucide-react'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
@@ -5,8 +6,8 @@ import { SectionNav } from './SectionNav.tsx'
 import { Segmented } from './Segmented.tsx'
 
 const sections = [
-  { id: 'a', label: 'Alpha', icon: 'owner' },
-  { id: 'b', label: 'Beta', icon: 'clock' },
+  { id: 'a', label: 'Alpha', icon: User },
+  { id: 'b', label: 'Beta', icon: Clock },
 ] as const
 
 const nav = (layout: 'side' | 'tabs') =>

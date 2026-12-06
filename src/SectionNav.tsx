@@ -1,10 +1,10 @@
-import { Icon, type IconName } from './Icon.tsx'
+import { Icon, type IconSource } from './Icon.tsx'
 import { cx } from './cx.ts'
 
 export interface NavSection<T extends string> {
   id: T
   label: string
-  icon: IconName
+  icon: IconSource
 }
 
 const ITEM = 'flex items-center gap-2 text-left text-nav font-semibold'

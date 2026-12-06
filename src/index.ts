@@ -47,7 +47,7 @@ export {
 export { FormRow } from './FormRow.tsx'
 export { FoldedTextArea } from './FoldedTextArea.tsx'
 export { FilterBar } from './FilterBar.tsx'
-export { Icon, type IconName } from './Icon.tsx'
+export { Icon, type IconComponent, type IconName, type IconSource } from './Icon.tsx'
 export { Invitation } from './Invitation.tsx'
 export {
   AppShell,

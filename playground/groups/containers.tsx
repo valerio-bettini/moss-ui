@@ -1,3 +1,4 @@
+import { TrendingUp } from 'lucide-react'
 import {
   ActionBar,
   Button,
@@ -51,7 +52,7 @@ function Cards() {
 function Sections() {
   return (
     <div className="flex flex-col gap-3">
-      <SectionCard title="A section" icon="progress" meta="This week">
+      <SectionCard title="A section" icon={TrendingUp} meta="This week">
         <Paragraph>Body of the card.</Paragraph>
       </SectionCard>
       <SectionCard title="Hero" hero>

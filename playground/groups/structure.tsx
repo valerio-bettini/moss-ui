@@ -1,3 +1,4 @@
+import { Calendar, Inbox, Settings, Target } from 'lucide-react'
 import { useState } from 'react'
 import {
   AppShell,
@@ -36,7 +37,7 @@ function Frame() {
           <NavBar label="Main">
             <NavItem
               href="#a"
-              icon="focus"
+              icon={Target}
               active={page === 'a'}
               hint="g a"
               onNavigate={() => setPage('a')}
@@ -45,7 +46,7 @@ function Frame() {
             </NavItem>
             <NavItem
               href="#b"
-              icon="inbox"
+              icon={Inbox}
               active={page === 'b'}
               count={3}
               onNavigate={() => setPage('b')}
@@ -55,7 +56,7 @@ function Frame() {
             <NavDivider />
             <NavItem
               href="#c"
-              icon="calendar"
+              icon={Calendar}
               active={page === 'c'}
               onNavigate={() => setPage('c')}
             >
@@ -71,7 +72,7 @@ function Frame() {
         </PageMain>
         <Footer>
           <span>Left</span>
-          <FooterLink href="#s" icon="settings" onNavigate={noop}>
+          <FooterLink href="#s" icon={Settings} onNavigate={noop}>
             Settings
           </FooterLink>
         </Footer>
@@ -107,8 +108,8 @@ function Columns() {
 }
 
 const sections = [
-  { id: 'one', label: 'One', icon: 'focus' },
-  { id: 'two', label: 'Two', icon: 'calendar' },
+  { id: 'one', label: 'One', icon: Target },
+  { id: 'two', label: 'Two', icon: Calendar },
 ] as const
 
 function Navs() {
@@ -124,7 +125,7 @@ function Navs() {
         onSelect={setId}
       />
       <Stepper
-        steps={[{ label: 'First' }, { label: 'Second', icon: 'calendar' }, { label: 'Third' }]}
+        steps={[{ label: 'First' }, { label: 'Second', icon: Calendar }, { label: 'Third' }]}
         current={step}
         hint="A quiet hint line"
         onSelect={setStep}
@@ -168,7 +169,7 @@ function Steps() {
     {
       time: '14:00',
       text: 'Described on the spot',
-      dot: { icon: 'calendar', tone: 'accent', variant: 'hollow' },
+      dot: { icon: Calendar, tone: 'accent', variant: 'hollow' },
     },
   ]
   return (

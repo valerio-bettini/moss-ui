@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { KeyHint } from './Chip.tsx'
-import { Icon, type IconName } from './Icon.tsx'
+import { Icon, type IconSource } from './Icon.tsx'
 import { cx } from './cx.ts'
 
 const VARIANTS = {
@@ -17,7 +17,7 @@ export type ButtonVariant = keyof typeof VARIANTS
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant
   hint?: ReactNode
-} & ({ icon?: IconName; iconOnly?: false } | { icon: IconName; iconOnly: true })
+} & ({ icon?: IconSource; iconOnly?: false } | { icon: IconSource; iconOnly: true })
 
 /**
  * Button: `primary` (accent), `large` (the one main action of a page), `small` (outlined accent),

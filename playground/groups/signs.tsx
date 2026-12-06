@@ -1,3 +1,4 @@
+import { Calendar, Flag, Trash2 } from 'lucide-react'
 import {
   CATEGORY_BAR,
   CATEGORY_COLORS,
@@ -32,7 +33,7 @@ function Chips() {
   return (
     <div className="flex flex-wrap items-center gap-2">
       <Chip>Neutral</Chip>
-      <Chip icon="calendar">With an icon</Chip>
+      <Chip icon={Calendar}>With an icon</Chip>
       <Chip small>Small</Chip>
       <Chip categoryColor="teal">Teal</Chip>
       <CategoryChip name="A category" color="plum" />
@@ -125,7 +126,7 @@ function Marks() {
 function Signals() {
   return (
     <div className="flex flex-col gap-1">
-      <Signal tone="blocked" icon="blocked">
+      <Signal tone="blocked" icon={Flag}>
         Blocked
       </Signal>
       <Signal tone="recheck">Recheck due Mon 16 Nov</Signal>
@@ -171,14 +172,22 @@ function ClassHelpers() {
 
 function Icons() {
   return (
-    <ul className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-6">
-      {ICON_NAMES.map((name) => (
-        <li key={name} className="flex items-center gap-2 text-note">
-          <Icon name={name} />
-          <code>{name}</code>
-        </li>
-      ))}
-    </ul>
+    <div className="flex flex-col gap-3">
+      <ul className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-6">
+        {ICON_NAMES.map((name) => (
+          <li key={name} className="flex items-center gap-2 text-note">
+            <Icon name={name} />
+            <code>{name}</code>
+          </li>
+        ))}
+      </ul>
+      <p className="flex flex-wrap items-center gap-3 text-note">
+        <Icon name={Calendar} />
+        <Icon name={Flag} tone="accent" />
+        <Icon name={Trash2} tone="blocked" />
+        <code>{'<Icon name={Calendar} />'}</code> any icon of lucide-react
+      </p>
+    </div>
   )
 }
 
@@ -257,10 +266,10 @@ export const signs: Group = {
     {
       id: 'icons',
       title: 'Icons',
-      covers: ['Icon', 'IconName', 'ICON_NAMES'],
+      covers: ['Icon', 'IconName', 'IconSource', 'IconComponent', 'ICON_NAMES'],
       kind: 'common',
-      use: 'A closed list of line icons by meaning (add, close, calendar…), thin stroke, always the colour of the text around. Only this file imports the icon library.',
-      avoid: 'importing an icon from the library in the app: add the name to the list instead.',
+      use: 'A line icon in the theme: its size, thin stroke and the colour of the text around it. Any icon of lucide-react is passed as a component (<Icon name={Calendar} />); a few built-in names (add, close, done…) are the ones the components of this package draw themselves. Every `icon` prop of the other pieces takes either.',
+      avoid: 'drawing an svg of your own beside text: the measures and the tone of an icon come from Icon.',
       example: Icons,
     },
     {

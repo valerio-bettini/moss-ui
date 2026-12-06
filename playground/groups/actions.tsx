@@ -1,3 +1,4 @@
+import { Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import {
   Button,
@@ -41,7 +42,7 @@ function Confirm() {
       <ConfirmButton
         label="Delete"
         confirmLabel="Click again to delete"
-        icon="remove"
+        icon={Trash2}
         armed={armed}
         onArmedChange={setArmed}
         onConfirm={() => setDone(true)}

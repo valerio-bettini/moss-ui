@@ -28,8 +28,8 @@ applyTheme(DEFAULT_THEME)        // data-theme on the root; also write it in ind
 trackInputModality()             // data-input="keyboard" | "pointer" on the root: draws the keyboard selection ring
 ```
 
-`react`, `react-dom` and `tailwindcss` are peer dependencies; `lucide-react` and the font packages
-come with the package.
+`react`, `react-dom`, `tailwindcss` and `lucide-react` are peer dependencies (the app installs them; it also imports the
+icons it needs from `lucide-react` and passes them to `Icon`); the font packages come with the package.
 
 ## Documentation
 
@@ -48,7 +48,7 @@ They are enforced by `scripts/rules.ts`, run as tests by `npm run check`.
 
 - **No words.** A component never writes a label: the app passes every text (`closeLabel`,
   `confirmLabel`, …).
-- **No app code.** It imports only itself and the packages declared in `package.json`; the icon library only in `Icon.tsx`. Data comes in as plain props.
+- **No app code.** It imports only itself and the packages declared in `package.json`; the icon library (`lucide-react`, a peer dependency) only in `Icon.tsx`; an app imports icons from it to pass them to `Icon`. Data comes in as plain props.
 - **Colours are roles.** Components use roles (`bg-accent`, `text-ink`, `bg-category-tint`); colour
   values live only in `src/theme/` (no hex or `rgb()` elsewhere, no arbitrary-value class such as `w-[340px]`). The theme guard checks every theme file.
 - **Calm motion.** One duration and two curves; everything is switched off under

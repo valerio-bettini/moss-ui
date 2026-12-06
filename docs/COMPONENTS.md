@@ -200,11 +200,11 @@ categoryStyle points --category at one colour; the three class strings draw it a
 
 ### Icons
 
-*common piece* · `Icon`, `IconName`, `ICON_NAMES`
+*common piece* · `Icon`, `IconName`, `IconSource`, `IconComponent`, `ICON_NAMES`
 
-A closed list of line icons by meaning (add, close, calendar…), thin stroke, always the colour of the text around. Only this file imports the icon library.
+A line icon in the theme: its size, thin stroke and the colour of the text around it. Any icon of lucide-react is passed as a component (<Icon name={Calendar} />); a few built-in names (add, close, done…) are the ones the components of this package draw themselves. Every `icon` prop of the other pieces takes either.
 
-**Not for** importing an icon from the library in the app: add the name to the list instead.
+**Not for** drawing an svg of your own beside text: the measures and the tone of an icon come from Icon.
 
 ### Headings and paragraphs
 

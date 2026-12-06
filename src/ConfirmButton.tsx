@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { createArmTimer, parseCssTime } from './arm-timer.ts'
-import { Icon, type IconName } from './Icon.tsx'
+import { Icon, type IconSource } from './Icon.tsx'
 import { cx } from './cx.ts'
 import { useEscapeLayer } from './layers.ts'
 
@@ -16,7 +16,7 @@ const FALLBACK_MS = 4000 // used only if the theme token cannot be read
 export function ConfirmButton(props: {
   label: string
   /** Shown before the label, also while armed. */
-  icon?: IconName
+  icon?: IconSource
   /** Shows only the icon (which needs `icon`); the label stays as the tooltip and for tests. */
   iconOnly?: boolean
   /** What the button says while armed ("Confirm", "Delete"): the app's own words. */

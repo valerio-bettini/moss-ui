@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { CountBadge } from './CountBadge.tsx'
 import { KeyHint } from './Chip.tsx'
-import { Icon, type IconName } from './Icon.tsx'
+import { Icon, type IconSource } from './Icon.tsx'
 import { cx } from './cx.ts'
 import { useLogoSteps } from './logo-turn.ts'
 import { Odometer } from './Odometer.tsx'
@@ -102,7 +102,7 @@ export function NavDivider() {
  */
 export function NavItem(props: {
   href: string
-  icon: IconName
+  icon: IconSource
   active: boolean
   hint?: string | null
   /** A count after the label; left out at 0. */
@@ -148,7 +148,7 @@ export function NavItem(props: {
  */
 export function FooterLink(props: {
   href: string
-  icon: IconName
+  icon: IconSource
   active?: boolean
   hint?: string | null
   title?: string

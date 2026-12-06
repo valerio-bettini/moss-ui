@@ -1,3 +1,4 @@
+import { House, Target } from 'lucide-react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { DoneMark } from './DoneMark.tsx'
@@ -67,7 +68,7 @@ describe('DoneToggle', () => {
 describe('NavItem', () => {
   const nav = (active: boolean) =>
     renderToStaticMarkup(
-      <NavItem href="/" icon="home" active={active} onNavigate={() => {}}>
+      <NavItem href="/" icon={House} active={active} onNavigate={() => {}}>
         Today
       </NavItem>,
     )
@@ -93,7 +94,7 @@ describe('SectionCard', () => {
     const plain = renderToStaticMarkup(<SectionCard title="Due">x</SectionCard>)
     expect(plain).not.toContain('fade-rule')
     const today = renderToStaticMarkup(
-      <SectionCard title="Today's Focus" icon="focus" meta="1 of 2 done">
+      <SectionCard title="Today's Focus" icon={Target} meta="1 of 2 done">
         x
       </SectionCard>,
     )

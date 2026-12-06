@@ -1,143 +1,46 @@
 import {
-  Archive,
-  ArrowDown,
-  ArrowLeftRight,
-  ArrowLeft,
-  ArrowUp,
-  ArrowUpRight,
-  AtSign,
-  Bookmark,
-  Box,
-  Calendar,
-  CalendarClock,
   Check,
-  ClipboardCheck,
   ChevronDown,
-  ChevronLeft,
   ChevronRight,
-  CircleHelp,
-  Clock,
   Copy,
   ExternalLink,
   Eye,
-  Repeat,
   EyeOff,
-  Flag,
-  Goal,
-  Hash,
-  House,
-  Inbox,
-  Layers,
-  Kanban,
-  Link,
-  Lightbulb,
-  Link2,
-  MapPin,
-  NotebookPen,
-  Pencil,
-  Play,
   Plus,
-  RefreshCw,
-  RotateCcw,
-  Settings,
-  ShipWheel,
-  Target,
-  Trash2,
-  TrendingUp,
   User,
-  Users,
-  Waypoints,
-  Wrench,
   X,
 } from 'lucide-react'
 import type { ComponentType, SVGProps } from 'react'
 import { cx } from './cx.ts'
 
+/** An icon of `lucide-react` (or any component that draws an svg and takes its props). */
+export type IconComponent = ComponentType<SVGProps<SVGSVGElement>>
+
 /**
- * The closed list of icons (AD-26): semantic name to `lucide-react` icon, one named import each so
- * the build keeps only these. This is the only file that may import `lucide-react`
- * (`npm run boundaries`). Add a name here, never an import in a feature.
+ * The icons the components of this package draw themselves, by name (the check of a selected option,
+ * the cross of a chip, the arrows of a picker and a link, the add, copy and show/hide buttons). Everything else is passed as a
+ * `lucide-react` component: `<Icon name={Calendar} />`. This is the only file of the package that
+ * imports the icon library.
  */
 const ICONS = {
-  // Logo and header
-  helm: ShipWheel,
-  home: House,
-  streams: Waypoints,
-  board: Kanban,
-  inbox: Inbox,
-  people: Users,
-  capture: Pencil,
-  // Board and rows
-  owner: User,
-  recheck: Clock,
-  /** A real deadline (the due date), not the Monitor recheck. */
-  due: CalendarClock,
   done: Check,
-  /** Take a done goal back to open. */
-  reopen: RotateCcw,
-  /** Edit a text in place. */
-  edit: Pencil,
-  stream: Hash,
-  /** The `@` that writes a person's handle into a text. */
-  mention: AtSign,
-  link: Link,
-  linkStream: Link2,
-  externalLink: ExternalLink,
-  copy: Copy,
-  /** Two sheets, as for copy: this one makes a new item from an existing one. */
-  duplicate: Copy,
-  blocked: Flag,
-  // Buttons
-  add: Plus,
   close: X,
-  archive: Archive,
-  remove: Trash2,
-  keep: Bookmark,
-  promote: ArrowUpRight,
-  idea: Lightbulb,
+  next: ChevronRight,
+  expand: ChevronDown,
+  externalLink: ExternalLink,
+  user: User,
+  add: Plus,
+  copy: Copy,
   hide: EyeOff,
   show: Eye,
-  refresh: RefreshCw,
-  settings: Settings,
-  // The sections of Settings (a person, the space, time, the calendar above, maintenance).
-  space: Box,
-  clock: Clock,
-  maintenance: Wrench,
-  /** The "?" that brings a hidden explanation back. */
-  help: CircleHelp,
-  // Meetings and calendar
-  calendar: Calendar,
-  /** A place: the venue of a match or a meeting, usually a link to a map. */
-  place: MapPin,
-  /** A meeting that comes back (a series). */
-  repeat: Repeat,
-  notebook: NotebookPen,
-  /** Two meetings that share time (the overlap warnings of the timeline). */
-  overlap: Layers,
-  /** The arrow of a picker button. */
-  expand: ChevronDown,
-  previous: ChevronLeft,
-  next: ChevronRight,
-  // Planning
-  goals: Goal,
-  focus: Target,
-  /** The Week review. */
-  review: ClipboardCheck,
-  /** Progress by stream. */
-  progress: TrendingUp,
-  back: ArrowLeft,
-  /** Start now: add to the Focus and move to In progress. */
-  play: Play,
-  /** Swap two things: the active time zone and the second one. */
-  swap: ArrowLeftRight,
-  // Table sorting
-  sortAsc: ArrowUp,
-  sortDesc: ArrowDown,
-} as const satisfies Record<string, ComponentType<SVGProps<SVGSVGElement>>>
+} as const satisfies Record<string, IconComponent>
 
 export type IconName = keyof typeof ICONS
 
-/** Every name, for the test that each one resolves. */
+/** What an `icon` prop takes: the name of a built-in icon, or any `lucide-react` icon. */
+export type IconSource = IconName | IconComponent
+
+/** Every built-in name, for the test that each one resolves. */
 export const ICON_NAMES = Object.keys(ICONS) as IconName[]
 
 const TONES = {
@@ -151,17 +54,17 @@ const TONES = {
 } as const
 
 /**
- * A line icon beside text (decorative: hidden from assistive technology, the text says it). Size
+ * A line icon beside text: a built-in `IconName` or any `lucide-react` icon as `name` (decorative: hidden from assistive technology, the text says it). Size
  * and line weight are the theme tokens `--icon-size` and `--icon-stroke`; the colour is
  * `currentColor`, set through `tone`. `size="logo"` is the larger one of the logo, `size="hero"` the big soft one of an empty state.
  */
 export function Icon(props: {
-  name: IconName
+  name: IconSource
   tone?: keyof typeof TONES
   size?: 'normal' | 'logo' | 'hero'
   className?: string
 }) {
-  const Glyph = ICONS[props.name]
+  const Glyph = typeof props.name === 'string' ? ICONS[props.name] : props.name
   const classes = cx(
     'icon',
     props.size === 'logo' && 'icon-logo',

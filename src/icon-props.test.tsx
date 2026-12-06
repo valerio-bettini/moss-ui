@@ -1,3 +1,4 @@
+import { Archive, Hash, Kanban, RefreshCw } from 'lucide-react'
 import { type ReactElement, createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
@@ -33,16 +34,16 @@ describe('Button icons', () => {
   })
 
   it('keeps the text of an icon-only button for assistive technology, as its tooltip', () => {
-    const markup = html(createElement(Button, { icon: 'refresh', iconOnly: true }, 'Refresh'))
+    const markup = html(createElement(Button, { icon: RefreshCw, iconOnly: true }, 'Refresh'))
     expect(markup).toContain('<span class="sr-only">Refresh</span>')
     expect(markup).toContain('title="Refresh"')
     expect(svgs(markup)).toBe(1)
   })
 
   it('lets a given title win, and an undefined one change nothing', () => {
-    const given = { icon: 'refresh', iconOnly: true, title: 'Refresh now' } as const
+    const given = { icon: RefreshCw, iconOnly: true, title: 'Refresh now' } as const
     expect(html(createElement(Button, given, 'Refresh'))).toContain('title="Refresh now"')
-    const undef = { icon: 'refresh', iconOnly: true, title: undefined } as const
+    const undef = { icon: RefreshCw, iconOnly: true, title: undefined } as const
     expect(html(createElement(Button, undef, 'Refresh'))).toContain('title="Refresh"')
   })
 
@@ -63,7 +64,7 @@ describe('Button icons', () => {
 
 describe('icons in other components', () => {
   it('Chip shows its icon before the label, and none by default', () => {
-    expect(html(createElement(Chip, { icon: 'stream' }, 'Mobile'))).toMatch(/<svg.*<\/svg><span/)
+    expect(html(createElement(Chip, { icon: Hash }, 'Mobile'))).toMatch(/<svg.*<\/svg><span/)
     expect(svgs(html(createElement(Chip, null, 'Mobile')))).toBe(0)
   })
 
@@ -79,7 +80,7 @@ describe('icons in other components', () => {
       html(
         createElement(NavItem, {
           href: '/board',
-          icon: 'board',
+          icon: Kanban,
           active,
           onNavigate: () => {},
           children: 'Board',
@@ -98,7 +99,7 @@ describe('icons in other components', () => {
       onArmedChange: () => {},
       onConfirm: () => {},
     }
-    expect(svgs(html(createElement(ConfirmButton, { ...base, icon: 'archive' })))).toBe(1)
+    expect(svgs(html(createElement(ConfirmButton, { ...base, icon: Archive })))).toBe(1)
     expect(svgs(html(createElement(ConfirmButton, base)))).toBe(0)
   })
 })

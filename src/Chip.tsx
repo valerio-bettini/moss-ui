@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react'
 import { isCategoryColor, type CategoryColor } from './theme/category-colors.ts'
-import { Icon, type IconName } from './Icon.tsx'
+import { Icon, type IconSource } from './Icon.tsx'
 import { ColorDot } from './ColorDot.tsx'
 import { cx } from './cx.ts'
 import { CATEGORY_TINT, categoryStyle } from './category-color.ts'
@@ -32,7 +32,7 @@ export function Chip({
   children,
   ...rest
 }: HTMLAttributes<HTMLSpanElement> & {
-  icon?: IconName
+  icon?: IconSource
   person?: boolean
   small?: boolean
   categoryColor?: CategoryColor | null | undefined
@@ -134,14 +134,14 @@ export function PersonChip({
 }) {
   if (!onRemove) {
     return (
-      <Chip icon="owner" person>
+      <Chip icon="user" person>
         {children}
       </Chip>
     )
   }
   return (
     <span className={cx(CHIP_BASE, ROOMY, PERSON_TINT, 'inline-flex items-center gap-1 pr-1.5')}>
-      <Icon name="owner" />
+      <Icon name="user" />
       <span className="truncate">{children}</span>
       <button
         type="button"

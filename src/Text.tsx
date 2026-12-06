@@ -1,5 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react'
-import { Icon, type IconName } from './Icon.tsx'
+import { Icon, type IconSource } from './Icon.tsx'
 import { cx } from './cx.ts'
 
 const SIZES = {
@@ -60,7 +60,7 @@ export function Signal({
   ...rest
 }: HTMLAttributes<HTMLSpanElement> & {
   tone: keyof typeof TONES
-  icon?: IconName
+  icon?: IconSource
   children: ReactNode
 }) {
   const layout = icon ? 'flex items-center gap-1' : 'block'

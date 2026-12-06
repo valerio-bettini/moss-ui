@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Icon, type IconName } from './Icon.tsx'
+import { Icon, type IconSource } from './Icon.tsx'
 import { OrderBadge } from './OrderBadge.tsx'
 import { cx } from './cx.ts'
 
@@ -9,7 +9,7 @@ import { cx } from './cx.ts'
  * to it. A step may carry an icon after its number.
  */
 export function Stepper(props: {
-  steps: { label: string; icon?: IconName }[]
+  steps: { label: string; icon?: IconSource }[]
   current: number
   /** A quiet line beside the steps (what can be skipped, which key leaves): the app writes it. */
   hint?: ReactNode

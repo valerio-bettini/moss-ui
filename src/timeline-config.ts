@@ -1,4 +1,4 @@
-import type { IconName } from './Icon.tsx'
+import type { IconSource } from './Icon.tsx'
 
 /** What one kind of dot looks like. Every field is optional: a variant only says what it changes. */
 export interface DotConfig {
@@ -9,7 +9,7 @@ export interface DotConfig {
   /** `md` is 12px (the default), `sm` 8px, `lg` 20px; an icon makes it `lg` unless a size is set. */
   size?: 'sm' | 'md' | 'lg'
   /** An icon inside the dot. */
-  icon?: IconName
+  icon?: IconSource
   /** A soft ring that breathes, for the one that is now or next. */
   pulse?: boolean
   /** Relief: a domed, lit rivet instead of a flat disc (not on the small size). */

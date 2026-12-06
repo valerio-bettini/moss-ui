@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Card } from './Card.tsx'
-import { Icon, type IconName } from './Icon.tsx'
+import { Icon, type IconSource } from './Icon.tsx'
 import { Heading } from './Text.tsx'
 import { cx } from './cx.ts'
 
@@ -8,7 +8,7 @@ import { cx } from './cx.ts'
  * The head of a section on Today: a soft tile with the section's icon, the serif title, the meta
  * at the right and a rule that fades out under them (`fade-rule`).
  */
-function SectionHead(props: { title: string; icon: IconName; meta?: ReactNode; sub?: ReactNode }) {
+function SectionHead(props: { title: string; icon: IconSource; meta?: ReactNode; sub?: ReactNode }) {
   return (
     <div className="mb-4">
       <div className="flex items-center gap-3">
@@ -43,7 +43,7 @@ export function SectionCard(props: {
   meta?: ReactNode
   hero?: boolean
   flat?: boolean
-  icon?: IconName
+  icon?: IconSource
   sub?: ReactNode
   children: ReactNode
 }) {
